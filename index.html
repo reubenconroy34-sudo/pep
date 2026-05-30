@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio Health Hackers — Premium Biohacking Peptides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #06050c;
+      --bg2:        #0b0916;
+      --bg3:        #110e1e;
+      --cyan:       #c8a84c;
+      --cyan-dim:   rgba(200,168,76,0.1);
+      --violet:     #7c3aed;
+      --violet-dim: rgba(124,58,237,0.1);
+      --gold:       #e8c96a;
+      --text:       #f5f2ec;
+      --muted:      #6e6880;
+      --border:     rgba(200,168,76,0.2);
+      --radius:     14px;
+      --font-sans:  'Inter', system-ui, sans-serif;
+      --font-head:  'Space Grotesk', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* ── SHIPPING BAR ── */
+    .shipping-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 101;
+      background: linear-gradient(135deg, #b8942e, #c8a84c, #b8942e);
+      color: #06050c;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-align: center; padding: 8px 1rem;
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    }
+    .shipping-bar svg { flex-shrink: 0; }
+    nav { top: 36px !important; }
+
+    /* ── PREMIUM LAYER ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(200,168,76,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(124,58,237,0.06) 0%, transparent 60%);
+    }
+
+    /* Premium glass override */
+    .glass {
+      background: rgba(255,255,255,0.025) !important;
+      border-color: rgba(200,168,76,0.16) !important;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 4px 24px rgba(0,0,0,0.35);
+    }
+    .glass:hover {
+      background: rgba(200,168,76,0.05) !important;
+      border-color: rgba(200,168,76,0.38) !important;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(200,168,76,0.12);
+      transform: translateY(-4px);
+    }
+
+    /* Gold gradient text */
+    .gradient-text {
+      background: linear-gradient(120deg, #c8a84c 0%, #f0d47a 45%, #c8a84c 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      background-clip: text !important;
+    }
+
+    /* Refined section label */
+    .section-label {
+      background: linear-gradient(120deg, #c8a84c, #e8c96a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      border-bottom: 1px solid rgba(200,168,76,0.3);
+      padding-bottom: 4px;
+    }
+
+    /* Premium section divider */
+    section + section { border-top: 1px solid rgba(200,168,76,0.08); }
+
+    /* Refined heading tracking */
+    h1, h2 { letter-spacing: -0.03em; }
+    h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+
+    /* Nav refinement */
+    nav { border-bottom-color: rgba(200,168,76,0.14); }
+
+    /* Premium format toggle */
+    .fmt-opt.sel {
+      background: linear-gradient(135deg, rgba(200,168,76,0.18), rgba(200,168,76,0.08)) !important;
+      border-color: rgba(200,168,76,0.5) !important;
+      color: #c8a84c !important;
+    }
+    .fmt-opt.sel .fmtp { color: #e8c96a !important; }
+
+    /* Premium card price */
+    .card-price {
+      background: linear-gradient(120deg, #c8a84c, #f0d47a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Purity bar gold */
+    .purity-fill { background: linear-gradient(90deg, #c8a84c, #7c3aed) !important; }
+
+    /* Premium modal */
+    .modal-card { border-color: rgba(200,168,76,0.28) !important; box-shadow: 0 50px 120px rgba(0,0,0,0.8), 0 0 60px rgba(200,168,76,0.06), 0 0 0 1px rgba(200,168,76,0.1) !important; }
+    .modal-product-price {
+      background: linear-gradient(120deg, #c8a84c, #f0d47a, #c8a84c) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      background-clip: text !important;
+    }
+
+    /* Cart badge gold */
+    .cart-badge { background: linear-gradient(135deg, #c8a84c, #7c3aed) !important; }
+
+    /* Add to basket button gold */
+    .btn-add-cart { background: linear-gradient(135deg, #b8942e, #c8a84c) !important; }
+    .btn-add-cart:hover { box-shadow: 0 6px 24px rgba(200,168,76,0.4) !important; }
+    .btn-add-cart.added { background: linear-gradient(135deg, #c8a84c, #7c3aed) !important; }
+
+    /* Cart total gold */
+    .cart-total-val { background: linear-gradient(120deg, #c8a84c, #f0d47a) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; background-clip: text !important; }
+
+    /* Premium btn-primary */
+    .btn-primary { background: linear-gradient(135deg, #b8942e, #c8a84c) !important; }
+    .btn-primary:hover { box-shadow: 0 6px 24px rgba(200,168,76,0.35) !important; }
+    .btn-ghost { border-color: rgba(200,168,76,0.3) !important; color: #c8a84c !important; }
+    .btn-ghost:hover { background: rgba(200,168,76,0.08) !important; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      background: rgba(3,7,18,0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo svg { width: 34px; height: 34px; flex-shrink: 0; }
+
+    .logo-text {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .logo-text em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: all 0.2s;
+      min-height: 44px;
+      font-family: var(--font-sans);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.86; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--cyan-dim); }
+
+    .hamburger { display: none; cursor: pointer; background: none; border: none; flex-direction: column; gap: 5px; padding: 8px; }
+    .hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; display: block; transition: all 0.3s; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 156px 5% 80px;
+      overflow: hidden;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+    }
+    .hero-orb-1 { width: 700px; height: 700px; top: -200px; left: -200px; background: radial-gradient(circle, rgba(6,182,212,0.18) 0%, transparent 70%); animation: float1 8s ease-in-out infinite; }
+    .hero-orb-2 { width: 600px; height: 600px; bottom: -200px; right: -100px; background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%); animation: float2 10s ease-in-out infinite; }
+
+    @keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,30px); } }
+    @keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-30px,-40px); } }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(6,182,212,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(6,182,212,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at 50% 50%, black 30%, transparent 80%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(200,168,76,0.35);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #c8a84c;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: #c8a84c; display: inline-block; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity: 0.3; } }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.4rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 60%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #94a3b8;
+      max-width: 560px;
+      margin-bottom: 2.2rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat-value { font-family: var(--font-head); font-size: 1.8rem; font-weight: 700; display: block; }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── 3D VIEWER ── */
+    .viewer-section {
+      position: relative;
+      background: var(--bg2);
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .viewer-header {
+      padding: 60px 5% 0;
+      text-align: center;
+    }
+
+    .viewer-header .section-label { display: inline-block; }
+
+    #mol3d {
+      display: block;
+      width: 100%;
+      height: 520px;
+      cursor: grab;
+    }
+    #mol3d:active { cursor: grabbing; }
+
+    .viewer-hint {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: rgba(3,7,18,0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .hint-item { display: flex; align-items: center; gap: 6px; }
+
+    .viewer-labels {
+      position: absolute;
+      top: 50%;
+      right: 5%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mol-label {
+      background: rgba(3,7,18,0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .mol-label strong { display: block; font-family: var(--font-head); font-size: 0.88rem; color: var(--text); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 5%; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.8rem;
+    }
+
+    h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: #94a3b8;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── GLASS CARD ── */
+    .glass {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.25s, transform 0.25s, background 0.25s;
+    }
+
+    .glass:hover {
+      border-color: rgba(6,182,212,0.4);
+      background: rgba(6,182,212,0.04);
+      transform: translateY(-3px);
+    }
+
+    /* ── RESEARCH ── */
+    .research { background: var(--bg2); }
+
+    .research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+    .research-card { padding: 2rem; }
+
+    .research-icon { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.4rem; }
+    .icon-cyan { background: var(--cyan-dim); }
+    .icon-violet { background: var(--violet-dim); }
+    .icon-gold { background: rgba(245,158,11,0.12); }
+
+    .research-card h3 { font-family: var(--font-head); font-size: 1.15rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .research-card p { color: #94a3b8; font-size: 0.9rem; line-height: 1.65; }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+    .tag { font-size: 0.7rem; padding: 4px 10px; border-radius: 100px; font-weight: 600; letter-spacing: 0.04em; }
+    .tag-cyan   { background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(6,182,212,0.25); }
+    .tag-violet { background: var(--violet-dim); color: var(--violet); border: 1px solid rgba(139,92,246,0.25); }
+    .tag-gold   { background: rgba(245,158,11,0.1); color: var(--gold); border: 1px solid rgba(245,158,11,0.25); }
+
+    /* ── FILTER TABS ── */
+    .filter-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+
+    .filter-tab {
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font-sans);
+      min-height: 44px;
+    }
+    .filter-tab:hover { color: var(--text); border-color: rgba(6,182,212,0.4); }
+    .filter-tab.active { background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #fff; border-color: transparent; }
+
+    /* ── CATALOG CARDS ── */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .peptide-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Product image container */
+    .card-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      border-radius: 12px 12px 0 0;
+      flex-shrink: 0;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .peptide-card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    /* Gradient overlay on image for text readability */
+    .card-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(3,7,18,0) 50%, rgba(3,7,18,0.6) 100%);
+      pointer-events: none;
+    }
+
+    /* Fallback gradient shown if image fails / not present */
+    .card-img-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      z-index: 0;
+    }
+
+    .card-img-placeholder .ph-name {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .card-img-placeholder .ph-dose {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .card-img-wrap img.loaded { position: relative; z-index: 1; }
+
+    /* Card body */
+    .card-body {
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Product badge */
+    .product-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 0.7rem;
+      align-self: flex-start;
+    }
+
+    .badge-orange { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+    .badge-blue   { background: rgba(96,165,250,0.12); color: #60a5fa; border: 1px solid rgba(96,165,250,0.3); }
+    .badge-cyan   { background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(6,182,212,0.3); }
+    .badge-gold   { background: rgba(245,158,11,0.12); color: var(--gold); border: 1px solid rgba(245,158,11,0.3); }
+    .badge-teal   { background: rgba(20,184,166,0.12); color: #2dd4bf; border: 1px solid rgba(20,184,166,0.3); }
+
+    .peptide-id { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.3rem; }
+
+    .peptide-name { font-family: var(--font-head); font-size: 1.3rem; font-weight: 700; margin-bottom: 0.3rem; }
+
+    .dose-pill { font-size: 1rem; font-weight: 700; color: var(--cyan); margin-bottom: 0.8rem; }
+
+    .peptide-card p { color: #94a3b8; font-size: 0.86rem; line-height: 1.65; margin-bottom: 1rem; }
+
+    .product-includes { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .product-includes li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: #94a3b8; }
+    .product-includes li svg { flex-shrink: 0; }
+
+    .peptide-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    .meta-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .meta-value { font-size: 0.86rem; font-weight: 600; margin-top: 2px; }
+
+    .purity-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 4px; margin-top: 4px; overflow: hidden; }
+    .purity-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--cyan), var(--violet)); transition: width 1.2s cubic-bezier(0.4,0,0.2,1); width: 0; }
+
+    .peptide-card.hidden { display: none; }
+
+    /* ── METHODOLOGY ── */
+    .methodology { background: var(--bg2); }
+    .method-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .method-steps { display: flex; flex-direction: column; }
+    .method-step { display: flex; gap: 1.4rem; padding: 1.6rem 0; border-bottom: 1px solid var(--border); }
+    .method-step:first-child { padding-top: 0; }
+    .method-step:last-child { border-bottom: none; }
+    .step-num { width: 36px; height: 36px; border-radius: 8px; background: var(--cyan-dim); border: 1px solid rgba(6,182,212,0.3); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: 0.8rem; font-weight: 700; color: var(--cyan); flex-shrink: 0; }
+    .step-content h4 { font-family: var(--font-head); font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .step-content p { color: #94a3b8; font-size: 0.87rem; line-height: 1.6; }
+    .method-visual { aspect-ratio: 1; max-width: 460px; }
+
+    /* ── CERTIFICATIONS ── */
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .cert-card { padding: 1.6rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.8rem; }
+    .cert-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--cyan-dim); border: 1px solid rgba(6,182,212,0.3); display: flex; align-items: center; justify-content: center; }
+    .cert-card h4 { font-family: var(--font-head); font-size: 0.95rem; font-weight: 600; }
+    .cert-card p { color: var(--muted); font-size: 0.78rem; }
+
+    /* ── PUBLICATIONS ── */
+    .pub-list { display: flex; flex-direction: column; gap: 1rem; }
+    .pub-item { padding: 1.6rem; display: flex; gap: 1.4rem; align-items: flex-start; }
+    .pub-year { font-family: var(--font-head); font-size: 0.75rem; font-weight: 700; color: var(--cyan); background: var(--cyan-dim); border: 1px solid rgba(6,182,212,0.25); padding: 4px 10px; border-radius: 6px; flex-shrink: 0; margin-top: 2px; }
+    .pub-title { font-family: var(--font-head); font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .pub-journal { color: var(--muted); font-size: 0.82rem; }
+    .pub-links { display: flex; gap: 0.8rem; margin-top: 0.8rem; }
+    .link-pill { font-size: 0.72rem; font-weight: 600; color: var(--cyan); text-decoration: none; padding: 4px 10px; border-radius: 100px; border: 1px solid rgba(6,182,212,0.3); transition: background 0.2s; }
+    .link-pill:hover { background: var(--cyan-dim); }
+
+    /* ── PAYMENT SECTION ── */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      max-width: 720px;
+    }
+
+    .payment-card {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem; padding: 2rem 1.5rem;
+      border-radius: 16px;
+      border: 1px solid rgba(200,168,76,0.2);
+      background: rgba(255,255,255,0.025);
+      text-align: center;
+      transition: all 0.25s;
+    }
+    .payment-card:hover {
+      border-color: rgba(200,168,76,0.45);
+      background: rgba(200,168,76,0.05);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    }
+
+    .payment-icon-wrap {
+      width: 64px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 8px;
+    }
+
+    .payment-label {
+      font-family: var(--font-head);
+      font-size: 1rem; font-weight: 600; color: var(--text);
+    }
+    .payment-sub { font-size: 0.76rem; color: var(--muted); line-height: 1.5; }
+
+    .payment-secure-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.6rem; margin-top: 2rem;
+      font-size: 0.78rem; color: var(--muted);
+    }
+
+    /* Payment icons in cart + footer */
+    .pay-icons { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .pay-icon-sm { border-radius: 5px; overflow: hidden; flex-shrink: 0; }
+
+    @media (max-width: 600px) {
+      .payment-grid { grid-template-columns: 1fr; max-width: 320px; }
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--bg2); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+    .contact-info p { color: #94a3b8; line-height: 1.7; margin-bottom: 2rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-row { display: flex; align-items: center; gap: 1rem; }
+    .contact-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--cyan-dim); border: 1px solid rgba(6,182,212,0.25); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-text small { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-text span { display: block; font-size: 0.9rem; font-weight: 500; }
+    .form-card { padding: 2.4rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.2rem; }
+    label { font-size: 0.8rem; font-weight: 600; color: #94a3b8; letter-spacing: 0.03em; }
+    input, select, textarea { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.7rem 1rem; color: var(--text); font-family: var(--font-sans); font-size: 0.9rem; outline: none; transition: border-color 0.2s, background 0.2s; min-height: 44px; width: 100%; }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); background: rgba(6,182,212,0.06); }
+    select { cursor: pointer; }
+    option { background: #0d1b2a; }
+    textarea { resize: vertical; min-height: 120px; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--bg); border-top: 1px solid var(--border); padding: 4rem 5% 2rem; }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand p { color: var(--muted); font-size: 0.87rem; line-height: 1.7; margin-top: 1rem; max-width: 280px; }
+    .footer-col h5 { font-family: var(--font-head); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col a { color: var(--muted); text-decoration: none; font-size: 0.87rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--cyan); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 2rem; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-legal a:hover { color: var(--text); }
+
+    /* ── CARD PRICE ── */
+    .card-price {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .card-price.price-por {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: none;
+      -webkit-text-fill-color: var(--muted);
+    }
+    .peptide-card { cursor: pointer; }
+    .view-detail {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; font-weight: 600; color: var(--cyan);
+      margin-top: 0.5rem; opacity: 0; transition: opacity 0.2s;
+      pointer-events: none;
+    }
+    .peptide-card:hover .view-detail { opacity: 1; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(3,7,18,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal-card {
+      background: #080f1d;
+      border: 1px solid rgba(6,182,212,0.3);
+      border-radius: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      max-width: 900px; width: 100%; max-height: 92vh;
+      overflow: hidden; position: relative;
+      transform: scale(0.93) translateY(16px);
+      transition: transform 0.3s cubic-bezier(0.34,1.46,0.64,1);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.75), 0 0 0 1px rgba(6,182,212,0.06);
+    }
+    .modal-overlay.open .modal-card { transform: scale(1) translateY(0); }
+
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem; z-index: 20;
+      background: rgba(3,7,18,0.8); border: 1px solid rgba(255,255,255,0.12);
+      color: #94a3b8; border-radius: 50%;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .modal-close:hover { background: rgba(239,68,68,0.18); color: #f87171; border-color: rgba(239,68,68,0.4); }
+
+    .modal-img-side {
+      position: relative; overflow: hidden; background: #060e1c;
+      min-height: 380px;
+    }
+    .modal-img-side img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center top; display: block;
+      position: relative; z-index: 1;
+    }
+    .modal-img-bg {
+      position: absolute; inset: 0; z-index: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .modal-img-bg-name {
+      font-family: var(--font-head); font-size: 2.2rem; font-weight: 700;
+      color: rgba(255,255,255,0.12); text-align: center; padding: 0 1rem;
+    }
+    .modal-img-side::after {
+      content: ''; position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(to right, transparent 70%, rgba(8,15,29,0.5) 100%);
+      pointer-events: none;
+    }
+
+    .modal-body-side {
+      padding: 2.4rem 2rem 2rem; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+
+    .modal-product-name {
+      font-family: var(--font-head); font-size: 1.9rem; font-weight: 700;
+      line-height: 1.1; letter-spacing: -0.02em; margin-top: 0.2rem;
+    }
+    .modal-product-dose { font-size: 0.85rem; color: var(--muted); margin-top: -0.3rem; }
+
+    .modal-product-price {
+      font-family: var(--font-head); font-size: 2.8rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1;
+    }
+    .modal-product-price.price-por {
+      font-size: 1rem; color: var(--muted);
+      background: none; -webkit-text-fill-color: var(--muted);
+      font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+
+    .modal-product-desc { color: #94a3b8; font-size: 0.88rem; line-height: 1.65; }
+
+    .modal-meta-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;
+      padding: 1rem; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border); border-radius: 10px;
+    }
+
+    .modal-enquire-btn { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .modal-fine-print { font-size: 0.7rem; color: var(--muted); text-align: center; }
+
+    /* ── VARIANT OPTION LIST ── */
+    .variant-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.9rem; }
+    .variant-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid rgba(200,168,76,0.18);
+      background: rgba(255,255,255,0.03);
+      gap: 0.8rem;
+    }
+    .variant-info { flex: 1; min-width: 0; }
+    .variant-name { font-family: var(--font-head); font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .variant-price {
+      font-family: var(--font-head); font-size: 1.05rem; font-weight: 700;
+      background: linear-gradient(120deg, #c8a84c, #f0d47a);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      flex-shrink: 0;
+    }
+    .variant-add {
+      padding: 0.35rem 0.8rem; border-radius: 6px; min-height: 36px;
+      background: linear-gradient(135deg, #b8942e, #c8a84c);
+      color: #fff; font-size: 0.75rem; font-weight: 700;
+      border: none; cursor: pointer; transition: all 0.18s; white-space: nowrap;
+      font-family: var(--font-sans);
+    }
+    .variant-add:hover { opacity: 0.88; transform: translateY(-1px); }
+    .variant-add.added { background: linear-gradient(135deg, #c8a84c, #7c3aed); }
+
+    /* ── FORMAT TOGGLE ── */
+    .format-toggle {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.45rem; margin-bottom: 0.8rem;
+    }
+    .fmt-opt {
+      padding: 0.5rem 0.4rem; border-radius: 8px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--muted); font-size: 0.75rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s; text-align: center;
+      font-family: var(--font-sans); line-height: 1.3;
+    }
+    .fmt-opt:hover { border-color: rgba(6,182,212,0.4); color: var(--text); }
+    .fmt-opt.sel { background: var(--cyan-dim); border-color: rgba(6,182,212,0.5); color: var(--cyan); }
+    .fmt-opt .fmtp { display: block; font-family: var(--font-head); font-size: 0.95rem; margin-top: 2px; color: var(--text); }
+    .fmt-opt.sel .fmtp { color: var(--cyan); }
+
+    /* ── ADD TO BASKET BUTTON ── */
+    .btn-add-cart {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff; font-weight: 700;
+    }
+    .btn-add-cart:hover { opacity: 0.88; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(22,163,74,0.3); }
+    .btn-add-cart.added { background: linear-gradient(135deg, var(--cyan), var(--violet)); }
+
+    .card-buy-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.6rem; margin-top: 0.8rem;
+    }
+    .card-vls-row { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+    .variant-select { flex: 1; min-height: 44px; padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+
+    .modal-btn-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.6rem; margin-top: 0.3rem;
+    }
+
+    /* ── CART NAV BUTTON ── */
+    .cart-nav-btn {
+      position: relative; background: transparent;
+      border: 1px solid var(--border); border-radius: 10px;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text); transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .cart-nav-btn:hover { background: var(--cyan-dim); border-color: rgba(6,182,212,0.4); }
+
+    .cart-badge {
+      position: absolute; top: -6px; right: -6px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #fff; font-size: 0.62rem; font-weight: 700;
+      min-width: 18px; height: 18px; border-radius: 100px; padding: 0 4px;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: scale(0);
+      transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .cart-badge.show { opacity: 1; transform: scale(1); }
+
+    /* ── CART DRAWER ── */
+    .cart-overlay {
+      position: fixed; inset: 0; z-index: 600;
+      background: rgba(3,7,18,0.72);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: min(440px, 100vw);
+      background: #08101e;
+      border-left: 1px solid rgba(6,182,212,0.2);
+      z-index: 601;
+      display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: -24px 0 60px rgba(0,0,0,0.55);
+    }
+    .cart-overlay.open .cart-drawer { transform: translateX(0); }
+
+    .cart-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.3rem 1.6rem;
+      border-bottom: 1px solid var(--border); flex-shrink: 0;
+    }
+    .cart-head-left { display: flex; align-items: center; gap: 0.6rem; }
+    .cart-head-left h3 {
+      font-family: var(--font-head); font-size: 1.15rem; font-weight: 700;
+    }
+    .cart-item-count {
+      font-size: 0.72rem; color: var(--muted); font-weight: 500;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      border-radius: 100px; padding: 2px 9px;
+    }
+    .cart-x {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted); border-radius: 8px;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .cart-x:hover { background: rgba(239,68,68,0.15); color: #f87171; border-color: rgba(239,68,68,0.4); }
+
+    .cart-body { flex: 1; overflow-y: auto; padding: 1.2rem 1.6rem; display: flex; flex-direction: column; gap: 0.9rem; }
+
+    .cart-empty-state {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1rem;
+      text-align: center; padding: 2rem; color: var(--muted);
+    }
+    .cart-empty-state svg { opacity: 0.25; }
+    .cart-empty-state p { font-size: 0.9rem; line-height: 1.6; }
+
+    .cart-line {
+      display: flex; gap: 0.9rem; align-items: center;
+      padding: 0.9rem; border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .cart-line-img {
+      width: 54px; height: 54px; border-radius: 8px;
+      object-fit: cover; object-position: center top;
+      background: #0d1b2e; flex-shrink: 0;
+    }
+    .cart-line-img-ph {
+      width: 54px; height: 54px; border-radius: 8px;
+      background: #0d1b2e; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6rem; font-weight: 700; color: var(--muted);
+      text-align: center; padding: 4px;
+    }
+    .cart-line-info { flex: 1; min-width: 0; }
+    .cart-line-name {
+      font-family: var(--font-head); font-size: 0.88rem; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .cart-line-sub { font-size: 0.7rem; color: var(--muted); margin-top: 1px; }
+    .cart-line-price { font-size: 0.95rem; font-weight: 700; color: var(--cyan); margin-top: 4px; }
+
+    .cart-qty-ctrl { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 6px;
+      background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.25);
+      color: var(--cyan); font-size: 1rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s; font-family: var(--font-sans); line-height: 1;
+    }
+    .qty-btn:hover { background: rgba(6,182,212,0.22); }
+    .qty-val {
+      font-family: var(--font-head); font-size: 0.9rem; font-weight: 700;
+      min-width: 1.4rem; text-align: center;
+    }
+    .cart-rm {
+      background: none; border: none; color: #475569;
+      cursor: pointer; padding: 4px; border-radius: 4px;
+      transition: color 0.15s; flex-shrink: 0; line-height: 0;
+    }
+    .cart-rm:hover { color: #f87171; }
+
+    .cart-foot {
+      padding: 1.3rem 1.6rem; border-top: 1px solid var(--border); flex-shrink: 0;
+    }
+    .cart-total-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1rem;
+    }
+    .cart-total-label { color: var(--muted); font-size: 0.9rem; }
+    .cart-total-val {
+      font-family: var(--font-head); font-size: 1.7rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .cart-checkout { width: 100%; justify-content: center; margin-bottom: 0.6rem; }
+    .cart-clear {
+      width: 100%; background: none; border: none; padding: 0.4rem;
+      color: var(--muted); font-size: 0.78rem; cursor: pointer;
+      font-family: var(--font-sans); transition: color 0.2s;
+    }
+    .cart-clear:hover { color: #f87171; }
+
+    .modal-divider {
+      height: 1px; background: var(--border); margin: 0.2rem 0;
+    }
+
+    @media (max-width: 700px) {
+      .modal-card { grid-template-columns: 1fr; }
+      .modal-img-side { min-height: 210px; max-height: 230px; }
+      .modal-body-side { padding: 1.5rem; }
+      .modal-product-name { font-size: 1.5rem; }
+      .modal-product-price { font-size: 2rem; }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .method-layout { grid-template-columns: 1fr; }
+      .method-visual { display: none; }
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .viewer-labels { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 72px; left: 0; right: 0; background: rgba(3,7,18,0.97); backdrop-filter: blur(20px); padding: 2rem 5%; border-bottom: 1px solid var(--border); gap: 1.4rem; z-index: 99; }
+      .hamburger { display: flex; }
+      section { padding: 70px 5%; }
+      .hero-stats { gap: 1.8rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      #mol3d { height: 360px; }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 2rem; }
+      .catalog-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SHIPPING BAR -->
+  <div class="shipping-bar" role="banner">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M1 3h9v7H1zM10 5h3l2 2v3h-5V5z" stroke="#06050c" stroke-width="1.4" stroke-linejoin="round"/>
+      <circle cx="4" cy="11.5" r="1.2" fill="#06050c"/>
+      <circle cx="12" cy="11.5" r="1.2" fill="#06050c"/>
+    </svg>
+    Free Next Day Shipping &nbsp;·&nbsp; Mon – Fri &nbsp;·&nbsp; UK Orders
+  </div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo" aria-label="Bio Health Hackers home">
+      <svg viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <circle cx="17" cy="17" r="15" stroke="url(#nlg1)" stroke-width="2"/>
+        <path d="M11 17h3l2-5 3 10 2-5h2" stroke="url(#nlg2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="nlg1" x1="2" y1="2" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+          <linearGradient id="nlg2" x1="11" y1="12" x2="25" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+        </defs>
+      </svg>
+      <div class="logo-text">BIO HEALTH<em>HACKERS</em></div>
+    </a>
+
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a href="#molecules">Molecules</a></li>
+      <li><a href="#catalog">Products</a></li>
+      <li><a href="#methodology">Process</a></li>
+      <li><a href="#certifications">Quality</a></li>
+      <li><a href="#payment">Payment</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div style="display:flex;align-items:center;gap:0.75rem">
+      <a href="#contact" class="btn btn-primary" id="navCta" style="display:none">Enquire Now</a>
+      <button class="cart-nav-btn" id="navCartBtn" aria-label="Open basket">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M2.5 2.5h2l2.5 10h8.5l2-6.5H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="8" cy="16.5" r="1.3" fill="currentColor"/>
+          <circle cx="13.5" cy="16.5" r="1.3" fill="currentColor"/>
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <div class="hero-content fade-up">
+      <div class="hero-badge">
+        <span></span>
+        Exclusive · Premium Grade · Research Verified
+      </div>
+
+      <h1>
+        Biohacking for<br>
+        <span class="gradient-text">The Elite Few</span>
+      </h1>
+
+      <p>
+        Bio Health Hackers sources the world's most advanced peptide compounds. Every batch independently verified, every order dispatched with a full certificate of analysis.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Shop Collection
+        </a>
+        <a href="#molecules" class="btn btn-ghost">3D Viewer</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-value" data-count="99.5">0</span>
+          <span class="stat-label">% Avg. Purity</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" data-count="10">0</span>
+          <span class="stat-label">Products</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">Next</span>
+          <span class="stat-label">Day Shipping</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" data-count="100">0</span>
+          <span class="stat-label">% CoA Included</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D MOLECULE VIEWER -->
+  <section class="viewer-section" id="molecules">
+    <div class="viewer-header">
+      <div class="section-label">Interactive 3D Collection</div>
+      <h2 style="margin-bottom:0.3rem">Explore Our Vial Range</h2>
+      <p style="color:#94a3b8;margin-bottom:0">Real-time WebGL · Drag to rotate · Scroll to zoom</p>
+    </div>
+
+    <div style="position:relative">
+      <canvas id="mol3d" aria-label="Interactive 3D vial collection — drag to rotate, scroll to zoom"></canvas>
+
+      <div class="viewer-labels" aria-hidden="true">
+        <div class="mol-label">
+          <strong>Wolf Stack</strong>
+          BPC-157 + TB-500
+        </div>
+        <div class="mol-label">
+          <strong>GHK-Cu</strong>
+          Copper Peptide
+        </div>
+        <div class="mol-label">
+          <strong>NAD+</strong>
+          Smartstrip Vial
+        </div>
+      </div>
+
+      <div class="viewer-hint" aria-hidden="true">
+        <span class="hint-item">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#64748b" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Drag to rotate
+        </span>
+        <span class="hint-item">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Scroll to zoom
+        </span>
+        <span class="hint-item">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7c0-2.76 2.24-5 5-5s5 2.24 5 5-2.24 5-5 5-5-2.24-5-5z" stroke="#64748b" stroke-width="1.2"/></svg>
+          Auto-rotates
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH AREAS -->
+  <section class="research" id="research">
+    <div class="section-label">What We Offer</div>
+    <h2>Peptides for Every Research Goal</h2>
+    <p class="section-desc">
+      From immune modulation to metabolic research, our catalog covers the most studied
+      peptide compounds with guaranteed purity and full documentation.
+    </p>
+
+    <div class="research-grid">
+      <div class="glass research-card fade-up">
+        <div class="research-icon icon-cyan">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M11 2C6.03 2 2 6.03 2 11s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7z" fill="#06b6d4"/><path d="M9 12l2 2 4-4" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Immunity & Neuropeptides</h3>
+        <p>Selank, KPV and thymosin-based compounds for immunomodulation, gut health, and neurological research.</p>
+        <div class="tag-list">
+          <span class="tag tag-cyan">Anti-inflammatory</span>
+          <span class="tag tag-cyan">Nootropic</span>
+        </div>
+      </div>
+
+      <div class="glass research-card fade-up" style="transition-delay:0.1s">
+        <div class="research-icon icon-violet">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 11c0-3.31 2.69-6 6-6s6 2.69 6 6-2.69 6-6 6-6-2.69-6-6z" stroke="#8b5cf6" stroke-width="1.8"/><path d="M11 8v3l2 2" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Recovery & Regeneration</h3>
+        <p>BPC-157, TB-500, and MOTS-C for tissue repair, mobility, inflammatory response, and cellular energy research.</p>
+        <div class="tag-list">
+          <span class="tag tag-violet">Tissue Repair</span>
+          <span class="tag tag-violet">Mitochondrial</span>
+        </div>
+      </div>
+
+      <div class="glass research-card fade-up" style="transition-delay:0.2s">
+        <div class="research-icon icon-gold">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M11 2l2.4 7.4H20l-5.7 4.2 2.2 6.8L11 16l-5.5 4.4 2.2-6.8L2 9.4h6.6L11 2z" fill="#f59e0b"/></svg>
+        </div>
+        <h3>Metabolic & GLP-1</h3>
+        <p>Ipamorelin, VLS (Retatrutide), NAD+ for growth hormone, metabolic pathway, and energy metabolism research.</p>
+        <div class="tag-list">
+          <span class="tag tag-gold">GH Secretagogue</span>
+          <span class="tag tag-gold">GLP-1</span>
+        </div>
+      </div>
+
+      <div class="glass research-card fade-up" style="transition-delay:0.3s">
+        <div class="research-icon icon-cyan">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 12c0-5 3.5-9 8-9s8 4 8 9M3 12s2-3 5-3 5 3 5 3" stroke="#06b6d4" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Skin & Cosmetic Research</h3>
+        <p>GHK-Cu and Snap-8 copper peptides and SNARE inhibitors for collagen synthesis, barrier research, and complexion studies.</p>
+        <div class="tag-list">
+          <span class="tag tag-cyan">Collagen</span>
+          <span class="tag tag-cyan">Anti-aging</span>
+        </div>
+      </div>
+
+      <div class="glass research-card fade-up" style="transition-delay:0.4s">
+        <div class="research-icon icon-violet">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="8" r="4" stroke="#8b5cf6" stroke-width="1.8"/><path d="M3 19c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Melanocortin Research</h3>
+        <p>Melanotan II for MC1R-MC4R receptor agonist research including pigmentation pathways and appetite regulation studies.</p>
+        <div class="tag-list">
+          <span class="tag tag-violet">MC Receptors</span>
+          <span class="tag tag-violet">Pigmentation</span>
+        </div>
+      </div>
+
+      <div class="glass research-card fade-up" style="transition-delay:0.5s">
+        <div class="research-icon icon-gold">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M4 19V5a2 2 0 012-2h12a2 2 0 012 2v14l-4-2-4 2-4-2-4 2z" stroke="#f59e0b" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10h6M9 14h4" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Full Documentation</h3>
+        <p>Every product ships with HPLC chromatogram, mass spectrum confirmation, amino acid analysis, and certificate of analysis.</p>
+        <div class="tag-list">
+          <span class="tag tag-gold">CoA Included</span>
+          <span class="tag tag-gold">HPLC Verified</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section id="catalog">
+    <div class="section-label">Product Catalog</div>
+    <h2>Our Full Range</h2>
+    <p class="section-desc">
+      10 premium peptide compounds — all research grade, all verified.
+      Every order includes certificate of analysis and is dispatched within 48 hours.
+    </p>
+
+    <div class="filter-tabs" role="tablist" aria-label="Product categories">
+      <button class="filter-tab active" data-filter="all"   role="tab" aria-selected="true">All Products</button>
+      <button class="filter-tab" data-filter="vial"         role="tab" aria-selected="false">Vials</button>
+      <button class="filter-tab" data-filter="pen"          role="tab" aria-selected="false">Pens</button>
+      <button class="filter-tab" data-filter="other"        role="tab" aria-selected="false">Strips &amp; Sprays</button>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid">
+
+      <!-- SELANK -->
+      <div class="glass peptide-card fade-up" data-category="vial">
+        <div class="card-img-wrap">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#1a0e00,#2d1a00,#0a1628)">
+            <div class="ph-name">SELANK</div><div class="ph-dose">5 mg · Vial</div>
+          </div>
+          <img src="images/selank.jpg" alt="Selank 5mg vial" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="product-badge badge-orange">For Research Only</span>
+          <div class="peptide-id">RP-001 · Lyophilized Vial</div>
+          <div class="peptide-name">Selank</div>
+          <div class="dose-pill">5 mg</div>
+          <p>Synthetic heptapeptide analog of tuftsin. Studied for GABA-A modulation, anxiolytic properties, and brain-derived neurotrophic factor support.</p>
+          <ul class="product-includes">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>1 vial 5mg Selank</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Purity &gt;99% · HPLC verified</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bac water sold separately — £10</li>
+          </ul>
+          <div class="tag-list"><span class="tag tag-gold">Nootropic</span><span class="tag tag-violet">Anxiolytic</span></div>
+          <div class="peptide-meta">
+            <div class="meta-item"><div class="meta-label">Purity</div><div class="meta-value">&gt;99%</div><div class="purity-bar"><div class="purity-fill" data-width="99"></div></div></div>
+            <div class="meta-item"><div class="meta-label">Format</div><div class="meta-value">Lyophilized</div></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost" style="width:100%;margin-top:1.2rem;justify-content:center;">Enquire</a>
+        </div>
+      </div>
+
+      <!-- KPV -->
+      <div class="glass peptide-card fade-up" data-category="vial" style="transition-delay:0.05s">
+        <div class="card-img-wrap">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#00112a,#001e3c,#0a1628)">
+            <div class="ph-name">KPV</div><div class="ph-dose">5 mg · Vial</div>
+          </div>
+          <img src="images/kpv.jpg" alt="KPV 5mg vial" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="product-badge badge-blue">For Research Only</span>
+          <div class="peptide-id">RP-002 · Lyophilized Vial</div>
+          <div class="peptide-name">KPV</div>
+          <div class="dose-pill">5 mg</div>
+          <p>Anti-inflammatory tripeptide (Lys-Pro-Val) derived from α-MSH. Studied for gut inflammation modulation, wound healing, and skin barrier research.</p>
+          <ul class="product-includes">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>1 vial 5mg KPV</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Purity &gt;99% · HPLC verified</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bac water sold separately — £10</li>
+          </ul>
+          <div class="tag-list"><span class="tag tag-cyan">Anti-inflammatory</span><span class="tag tag-violet">Gut Health</span></div>
+          <div class="peptide-meta">
+            <div class="meta-item"><div class="meta-label">Purity</div><div class="meta-value">&gt;99%</div><div class="purity-bar"><div class="purity-fill" data-width="99"></div></div></div>
+            <div class="meta-item"><div class="meta-label">Format</div><div class="meta-value">Lyophilized</div></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost" style="width:100%;margin-top:1.2rem;justify-content:center;">Enquire</a>
+        </div>
+      </div>
+
+      <!-- SNAP-8 -->
+      <div class="glass peptide-card fade-up" data-category="vial" style="transition-delay:0.1s">
+        <div class="card-img-wrap">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#1a0e00,#2d1800,#0a1628)">
+            <div class="ph-name">SNAP-8</div><div class="ph-dose">10 mg · Vial</div>
+          </div>
+          <img src="images/snap8.jpg" alt="Snap-8 10mg vial" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="product-badge badge-orange">For Research Only</span>
+          <div class="peptide-id">RP-003 · Lyophilized Vial</div>
+          <div class="peptide-name">Snap-8</div>
+          <div class="dose-pill">10 mg</div>
+          <p>Octapeptide analog of Argireline. Studied for SNARE complex inhibition and expression line reduction in cosmetic research applications.</p>
+          <ul class="product-includes">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>1 vial 10mg Snap-8</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Purity &gt;99% · HPLC verified</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bac water sold separately — £10</li>
+          </ul>
+          <div class="tag-list"><span class="tag tag-gold">Cosmetic Research</span><span class="tag tag-violet">Anti-aging</span></div>
+          <div class="peptide-meta">
+            <div class="meta-item"><div class="meta-label">Purity</div><div class="meta-value">&gt;99%</div><div class="purity-bar"><div class="purity-fill" data-width="99"></div></div></div>
+            <div class="meta-item"><div class="meta-label">Format</div><div class="meta-value">Lyophilized</div></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost" style="width:100%;margin-top:1.2rem;justify-content:center;">Enquire</a>
+        </div>
+      </div>
+
+      <!-- MELANOTAN II -->
+      <div class="glass peptide-card fade-up" data-category="other" style="transition-delay:0.15s">
+        <div class="card-img-wrap">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#1a1400,#2a2000,#0a1628)">
+            <div class="ph-name">MELANOTAN II</div><div class="ph-dose">10 mg · Nasal Spray</div>
+          </div>
+          <img src="images/melanotan.jpg" alt="Melanotan II nasal spray" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="product-badge badge-gold">Extended Life Nasal Spray</span>
+          <div class="peptide-id">TP-001 · Nasal Spray</div>
+          <div class="peptide-name">Melanotan II</div>
+          <div class="dose-pill">10 mg · 98%+ Purity</div>
+          <p>Cyclic lactam α-MSH analog. Potent MC1R–MC4R agonist studied for pigmentation pathways, appetite regulation, and melanocortin receptor research.</p>
+          <ul class="product-includes">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Contains 40 sprays per bottle</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>10mg Melanotan II per bottle</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Extended life formulation</li>
+          </ul>
+          <div class="tag-list"><span class="tag tag-gold">MC1R Agonist</span><span class="tag tag-cyan">Pigmentation</span></div>
+          <div class="peptide-meta">
+            <div class="meta-item"><div class="meta-label">Purity</div><div class="meta-value">98%+</div><div class="purity-bar"><div class="purity-fill" data-width="98"></div></div></div>
+            <div class="meta-item"><div class="meta-label">Format</div><div class="meta-value">Nasal Spray</div></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost" style="width:100%;margin-top:1.2rem;justify-content:center;">Enquire</a>
+        </div>
+      </div>
+
+      <!-- IPAMORELIN -->
+      <div class="glass peptide-card fade-up" data-category="pen" style="transition-delay:0.2s">
+        <div class="card-img-wrap">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#0d1a14,#0a1628,#111827)">
+            <div class="ph-name">IPAMORELIN</div><div class="ph-dose">Pen Injector</div>
+          </div>
+          <img src="images/ipamorelin.jpg" alt="Ipamorelin pen injector" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="product-badge badge-cyan">Pen Injector</span>
+          <div class="peptide-id">SYX-004 · Prefilled Pen</div>
+          <div class="peptide-name">Ipamorelin</div>
+          <div class="dose-pill">Growth Hormone Support*</div>
+          <p>Selective GH secretagogue and ghrelin receptor agonist. Studied for growth hormone release, lean body composition, sleep quality, and recovery.*</p>
+          <ul class="product-includes">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Supports natural GH secretion*</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Promotes lean muscle &amp; recovery*</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Enhances sleep quality*</li>
+          </ul>
+          <div class="tag-list"><span class="tag tag-cyan">GH Secretagogue</span><span class="tag tag-violet">Recovery</span></div>
+          <div class="peptide-meta">
+            <div class="meta-item"><div class="meta-label">Delivery</div><div class="meta-value">Pen Injector</div></div>
+            <div class="meta-item"><div class="meta-label">Use</div><div class="meta-value">Research Only</div></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost" style="width:100%;margin-top:1.2rem;justify-content:center;">Enquire</a>
+        </div>
+      </div>
+
+      <!-- TB500 + BPC157 -->
+      <div class="glass peptide-card fade-up" data-category="pen" style="transition-delay:0.25s">
+        <div class="card-img-wrap">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#160f00,#1e1500,#0a1628)">
+            <div class="ph-name">TB500 + BPC-157</div><div class="ph-dose">Pen Injector</div>
+          </div>
+          <img src="images/tb500-bpc157.jpg" alt="TB500 and BPC157 pen injector" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="product-badge badge-cyan">Pen Injector</span>
+          <div class="peptide-id">WOLF-157/500 · Prefilled Pen</div>
+          <div class="peptide-name">TB500 + BPC-157</div>
+          <div class="dose-pill">Recovery Stack*</div>
+          <p>Combined Thymosin β4 fragment and Body Protection Compound. Studied for tissue repair, tendon healing, and healthy inflammatory response.*</p>
+          <ul class="product-includes">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Supports tissue repair &amp; recovery*</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Promotes mobility &amp; flexibility*</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Enhances natural healing*</li>
+          </ul>
+          <div class="tag-list"><span class="tag tag-gold">Regenerative</span><span class="tag tag-cyan">Tissue Repair</span></div>
+          <div class="peptide-meta">
+            <div class="meta-item"><div class="meta-label">Delivery</div><div class="meta-value">Pen Injector</div></div>
+            <div class="meta-item"><div class="meta-label">Use</div><div class="meta-value">Research Only</div></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost" style="width:100%;margin-top:1.2rem;justify-content:center;">Enquire</a>
+        </div>
+      </div>
+
+      <!-- VLS / RETATRUTIDE -->
+      <div class="glass peptide-card fade-up" data-category="pen" style="transition-delay:0.3s">
+        <div class="card-img-wrap">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#1a0a00,#2a1200,#0a1628)">
+            <div class="ph-name">VLS</div><div class="ph-dose">20 mg · Prefilled Pen</div>
+          </div>
+          <img src="images/vls.jpg" alt="VLS Retatrutide prefilled pen" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="product-badge badge-orange">Prefilled Pen</span>
+          <div class="peptide-id">VLS-001 · 20mg / 3ml</div>
+          <div class="peptide-name">VLS (Retatrutide)</div>
+          <div class="dose-pill">20 mg · 6.66 mg/ml</div>
+          <p>Triple GIP/GLP-1/glucagon receptor agonist. Retatrutide-based prefilled pen for metabolic, body composition, and GLP-1 pathway research.</p>
+          <ul class="product-includes">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Delivers 1, 2, 3, 4 or 5mg doses</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>4 x single-use disposable needles</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Subcutaneous use only</li>
+          </ul>
+          <div class="tag-list"><span class="tag tag-cyan">GLP-1</span><span class="tag tag-violet">GIP/Glucagon</span><span class="tag tag-gold">Metabolic</span></div>
+          <div class="peptide-meta">
+            <div class="meta-item"><div class="meta-label">Concentration</div><div class="meta-value">6.66 mg/ml</div></div>
+            <div class="meta-item"><div class="meta-label">Format</div><div class="meta-value">Prefilled Pen</div></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost" style="width:100%;margin-top:1.2rem;justify-content:center;">Enquire</a>
+        </div>
+      </div>
+
+      <!-- GHK-CU -->
+      <div class="glass peptide-card fade-up" data-category="pen" style="transition-delay:0.35s">
+        <div class="card-img-wrap">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#0a1220,#0d1a2e,#111827)">
+            <div class="ph-name">GHK-CU</div><div class="ph-dose">Copper Peptide Pen</div>
+          </div>
+          <img src="images/ghk-cu.jpg" alt="GHK-Cu Copper Peptide pen" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="product-badge badge-cyan">Pen Injector</span>
+          <div class="peptide-id">SYX-008 · Copper Peptide</div>
+          <div class="peptide-name">GHK-Cu</div>
+          <div class="dose-pill">Copper Peptide</div>
+          <p>Copper-binding tripeptide (Gly-His-Lys) occurring naturally in human plasma. Studied for skin regeneration, collagen synthesis, and antioxidant activity.</p>
+          <ul class="product-includes">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Supports hydration + barrier health*</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Supports firmness + elasticity*</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Science-backed. Gentle. Effective.*</li>
+          </ul>
+          <div class="tag-list"><span class="tag tag-violet">Skin Health</span><span class="tag tag-cyan">Collagen</span><span class="tag tag-gold">Anti-aging</span></div>
+          <div class="peptide-meta">
+            <div class="meta-item"><div class="meta-label">Type</div><div class="meta-value">Copper Peptide</div></div>
+            <div class="meta-item"><div class="meta-label">Delivery</div><div class="meta-value">Pen Injector</div></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost" style="width:100%;margin-top:1.2rem;justify-content:center;">Enquire</a>
+        </div>
+      </div>
+
+      <!-- MOTS-C -->
+      <div class="glass peptide-card fade-up" data-category="pen" style="transition-delay:0.4s">
+        <div class="card-img-wrap">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#0a160e,#0d1e14,#0a1628)">
+            <div class="ph-name">MOTS-C</div><div class="ph-dose">Mitochondrial Pen</div>
+          </div>
+          <img src="images/motsc.jpg" alt="MOTS-C pen injector" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="product-badge badge-cyan">Pen Injector</span>
+          <div class="peptide-id">SYX-009 · Mitochondrial Peptide</div>
+          <div class="peptide-name">MOTS-C</div>
+          <div class="dose-pill">Mitochondrial Support*</div>
+          <p>Mitochondrial ORF of 12S rRNA-c. Encoded in mitochondrial DNA — studied for metabolic regulation, insulin sensitivity, and physical endurance.*</p>
+          <ul class="product-includes">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Supports cellular energy &amp; metabolism*</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Promotes stamina &amp; performance*</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Enhances natural regeneration*</li>
+          </ul>
+          <div class="tag-list"><span class="tag tag-cyan">Mitochondrial</span><span class="tag tag-gold">Performance</span><span class="tag tag-violet">Metabolic</span></div>
+          <div class="peptide-meta">
+            <div class="meta-item"><div class="meta-label">Type</div><div class="meta-value">Mitokine</div></div>
+            <div class="meta-item"><div class="meta-label">Delivery</div><div class="meta-value">Pen Injector</div></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost" style="width:100%;margin-top:1.2rem;justify-content:center;">Enquire</a>
+        </div>
+      </div>
+
+      <!-- NAD+ SMARTSTRIP -->
+      <div class="glass peptide-card fade-up" data-category="other" style="transition-delay:0.45s">
+        <div class="card-img-wrap">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#002a1e,#003d2b,#0a1628)">
+            <div class="ph-name">NAD+ SMARTSTRIP</div><div class="ph-dose">30 Oral Strips</div>
+          </div>
+          <img src="images/nad-smartstrip.jpg" alt="NAD+ Smartstrip oral strips" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="product-badge badge-teal">Oral Strips</span>
+          <div class="peptide-id">NADDICT · SpeedRelease Technology</div>
+          <div class="peptide-name">NAD+ Smartstrip™</div>
+          <div class="dose-pill">30-day Supply</div>
+          <p>Patented SMART oral strips delivering NAD+ sublingually — 4× faster than pills. SpeedRelease technology ensures rapid bloodstream absorption.</p>
+          <ul class="product-includes">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>30 SpeedRelease fast-absorbing strips</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vegan friendly · 4x faster than pills</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Promotes vascular health</li>
+          </ul>
+          <div class="tag-list"><span class="tag tag-cyan">NAD+</span><span class="tag tag-violet">Biohacking</span><span class="tag tag-gold">Energy</span></div>
+          <div class="peptide-meta">
+            <div class="meta-item"><div class="meta-label">Count</div><div class="meta-value">30 strips</div></div>
+            <div class="meta-item"><div class="meta-label">Absorption</div><div class="meta-value">4× vs pills</div></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost" style="width:100%;margin-top:1.2rem;justify-content:center;">Enquire</a>
+        </div>
+      </div>
+
+      <!-- GLUTATHIONE -->
+      <div class="glass peptide-card fade-up" data-category="vial" style="transition-delay:0.5s">
+        <div class="card-img-wrap">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#1a0f2e,#2e1a5e,#0a1628)">
+            <div class="ph-name">GLUTATHIONE</div><div class="ph-dose">Pen &amp; Vial</div>
+          </div>
+          <img src="images/glutathione.jpg" alt="Glutathione pen and vial" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="product-badge badge-violet">Pen &amp; Vial</span>
+          <div class="peptide-id">SYX-011 · Pen / Lyophilized Vial</div>
+          <div class="peptide-name">Glutathione</div>
+          <div class="dose-pill">Master Antioxidant*</div>
+          <p>Tripeptide (Gly-Cys-Glu) studied for oxidative stress reduction, immune support, skin brightening, and cellular detoxification.*</p>
+          <ul class="product-includes">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pen (3ml) — £75</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vial (8ml) — £120</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Certificate of Analysis included</li>
+          </ul>
+          <div class="tag-list"><span class="tag tag-violet">Antioxidant</span><span class="tag tag-cyan">Immune Support</span><span class="tag tag-gold">Detox</span></div>
+          <div class="peptide-meta">
+            <div class="meta-item"><div class="meta-label">Purity</div><div class="meta-value">&gt;99%</div><div class="purity-bar"><div class="purity-fill" data-width="99"></div></div></div>
+            <div class="meta-item"><div class="meta-label">Format</div><div class="meta-value">Pen / Vial</div></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost" style="width:100%;margin-top:1.2rem;justify-content:center;">Enquire</a>
+        </div>
+      </div>
+
+      <!-- MT2 VIAL -->
+      <div class="glass peptide-card fade-up" data-category="vial" style="transition-delay:0.5s">
+        <div class="card-img-wrap">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#1a1000,#2a1c00,#0a1628)">
+            <div class="ph-name">MT2 VIAL</div><div class="ph-dose">10mg / 20mg</div>
+          </div>
+          <img src="images/mt2.jpg" alt="MT2 Melanotan II vial" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="product-badge badge-gold">Vial &amp; Pen</span>
+          <div class="peptide-id">SYX-012 · Lyophilized Vial / Pen</div>
+          <div class="peptide-name">MT2 Vial</div>
+          <div class="dose-pill">10mg &amp; 20mg</div>
+          <p>Melanotan II lyophilized vial. Cyclic lactam analog of α-MSH studied for melanocortin receptor research and pigmentation pathways.*</p>
+          <ul class="product-includes">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>10mg Vial £40 · 10mg Pen £65</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>20mg Vial £55 · 20mg Pen £80</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Purity &gt;99% · HPLC verified</li>
+          </ul>
+          <div class="tag-list"><span class="tag tag-gold">MC1R Agonist</span><span class="tag tag-cyan">Pigmentation</span></div>
+          <div class="peptide-meta">
+            <div class="meta-item"><div class="meta-label">Purity</div><div class="meta-value">&gt;99%</div><div class="purity-bar"><div class="purity-fill" data-width="99"></div></div></div>
+            <div class="meta-item"><div class="meta-label">Format</div><div class="meta-value">Vial · Pen</div></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost" style="width:100%;margin-top:1.2rem;justify-content:center;">Enquire</a>
+        </div>
+      </div>
+
+      <!-- BACTERIOSTATIC WATER -->
+      <div class="glass peptide-card fade-up" data-category="vial" style="transition-delay:0.55s">
+        <div class="card-img-wrap">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#0a1020,#101828,#0a1628)">
+            <div class="ph-name">BACTERIOSTATIC WATER</div><div class="ph-dose">2ml Vial</div>
+          </div>
+          <img src="images/bacwater.jpg" alt="Bacteriostatic Water 2ml vial" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="product-badge badge-blue">Add-On</span>
+          <div class="peptide-id">BHH-001 · Sterile 2ml Vial</div>
+          <div class="peptide-name">Bacteriostatic Water</div>
+          <div class="dose-pill">2ml</div>
+          <p>Pharmaceutical-grade bacteriostatic water (0.9% benzyl alcohol) for reconstituting lyophilized peptide compounds. Sterile 2ml vial.</p>
+          <ul class="product-includes">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>2ml sterile bacteriostatic water</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>0.9% benzyl alcohol preserved</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>For reconstitution use only</li>
+          </ul>
+          <div class="tag-list"><span class="tag tag-cyan">Sterile</span><span class="tag tag-violet">Reconstitution</span></div>
+          <div class="peptide-meta">
+            <div class="meta-item"><div class="meta-label">Volume</div><div class="meta-value">2ml</div></div>
+            <div class="meta-item"><div class="meta-label">Format</div><div class="meta-value">Sterile Vial</div></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost" style="width:100%;margin-top:1.2rem;justify-content:center;">Enquire</a>
+        </div>
+      </div>
+
+    </div>
+
+    <p style="text-align:center;color:var(--muted);font-size:0.78rem;margin-top:2rem">*For research purposes only. Not for human consumption.</p>
+    <div style="text-align:center;margin-top:1rem">
+      <a href="#contact" class="btn btn-ghost">Request Pricing &amp; Availability</a>
+    </div>
+  </section>
+
+  <!-- METHODOLOGY -->
+  <section class="methodology" id="methodology">
+    <div class="method-layout">
+      <div>
+        <div class="section-label">Our Process</div>
+        <h2>Every Order, Every Time</h2>
+        <p class="section-desc">A consistent quality pipeline ensures your compound arrives verified, stable, and fully documented.</p>
+        <div class="method-steps">
+          <div class="method-step fade-up">
+            <div class="step-num">01</div>
+            <div class="step-content"><h4>Solid-Phase Peptide Synthesis (SPPS)</h4><p>Automated Fmoc-based synthesis on high-quality resins with optimised coupling cycles.</p></div>
+          </div>
+          <div class="method-step fade-up" style="transition-delay:0.1s">
+            <div class="step-num">02</div>
+            <div class="step-content"><h4>RP-HPLC Purification</h4><p>Preparative reverse-phase HPLC ensuring isolation of target peptide from synthesis impurities.</p></div>
+          </div>
+          <div class="method-step fade-up" style="transition-delay:0.2s">
+            <div class="step-num">03</div>
+            <div class="step-content"><h4>Mass Spectrometry Verification</h4><p>ESI-MS and MALDI-TOF confirmation of exact molecular mass for every batch.</p></div>
+          </div>
+          <div class="method-step fade-up" style="transition-delay:0.3s">
+            <div class="step-num">04</div>
+            <div class="step-content"><h4>Certificate of Analysis</h4><p>Full CoA shipped with every order — HPLC chromatogram, MS spectrum, and purity data.</p></div>
+          </div>
+          <div class="method-step fade-up" style="transition-delay:0.4s">
+            <div class="step-num">05</div>
+            <div class="step-content"><h4>Secure Dispatch</h4><p>Lyophilised under vacuum, sealed in amber vials or pens, cold-chain managed where required.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="method-visual" aria-hidden="true">
+        <svg viewBox="0 0 460 460" fill="none">
+          <rect x="160" y="40" width="140" height="60" rx="10" fill="rgba(6,182,212,0.08)" stroke="rgba(6,182,212,0.3)" stroke-width="1.5"/>
+          <text x="230" y="65" text-anchor="middle" fill="#06b6d4" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="600">SPPS</text>
+          <text x="230" y="83" text-anchor="middle" fill="#64748b" font-family="Space Grotesk,sans-serif" font-size="10">Automated Synthesis</text>
+          <line x1="230" y1="100" x2="230" y2="130" stroke="rgba(6,182,212,0.4)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <rect x="160" y="130" width="140" height="60" rx="10" fill="rgba(139,92,246,0.08)" stroke="rgba(139,92,246,0.3)" stroke-width="1.5"/>
+          <text x="230" y="155" text-anchor="middle" fill="#8b5cf6" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="600">RP-HPLC</text>
+          <text x="230" y="173" text-anchor="middle" fill="#64748b" font-family="Space Grotesk,sans-serif" font-size="10">Purification</text>
+          <line x1="230" y1="190" x2="230" y2="220" stroke="rgba(139,92,246,0.4)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <rect x="160" y="220" width="140" height="60" rx="10" fill="rgba(6,182,212,0.08)" stroke="rgba(6,182,212,0.3)" stroke-width="1.5"/>
+          <text x="230" y="245" text-anchor="middle" fill="#06b6d4" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="600">ESI-MS</text>
+          <text x="230" y="263" text-anchor="middle" fill="#64748b" font-family="Space Grotesk,sans-serif" font-size="10">Mass Verification</text>
+          <line x1="230" y1="280" x2="230" y2="310" stroke="rgba(245,158,11,0.4)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <rect x="160" y="310" width="140" height="60" rx="10" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.3)" stroke-width="1.5"/>
+          <text x="230" y="335" text-anchor="middle" fill="#f59e0b" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="600">CoA Report</text>
+          <text x="230" y="353" text-anchor="middle" fill="#64748b" font-family="Space Grotesk,sans-serif" font-size="10">Full documentation</text>
+          <line x1="230" y1="370" x2="230" y2="400" stroke="rgba(6,182,212,0.4)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <rect x="160" y="400" width="140" height="50" rx="10" fill="rgba(6,182,212,0.15)" stroke="rgba(6,182,212,0.5)" stroke-width="2"/>
+          <text x="230" y="422" text-anchor="middle" fill="#06b6d4" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700">Dispatch</text>
+          <text x="230" y="440" text-anchor="middle" fill="#94a3b8" font-family="Space Grotesk,sans-serif" font-size="10">48-hour turnaround</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-label">Quality &amp; Compliance</div>
+    <h2>Certified to the Highest Standards</h2>
+    <p class="section-desc">Our sourcing partners and facility processes are independently audited.</p>
+    <div class="cert-grid">
+      <div class="glass cert-card fade-up">
+        <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.4C17.25 22.15 21 17.25 21 12V7L12 2z" stroke="#06b6d4" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#06b6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h4>GMP Certified</h4><p>ICH Q7 compliant manufacturing with full batch documentation</p>
+      </div>
+      <div class="glass cert-card fade-up" style="transition-delay:0.1s">
+        <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#8b5cf6" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h4>ISO 9001:2015</h4><p>Certified quality management across all operations</p>
+      </div>
+      <div class="glass cert-card fade-up" style="transition-delay:0.2s">
+        <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#f59e0b" stroke-width="1.8"/><path d="M8 12h8M12 8v8" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h4>HPLC Verified</h4><p>Every batch verified by reverse-phase HPLC analysis</p>
+      </div>
+      <div class="glass cert-card fade-up" style="transition-delay:0.3s">
+        <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5a2 2 0 012-2h12a2 2 0 012 2v14l-4-2-4 2-4-2-4 2z" stroke="#06b6d4" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10h6M9 14h4" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h4>CoA Guaranteed</h4><p>Certificate of analysis with every single order</p>
+      </div>
+      <div class="glass cert-card fade-up" style="transition-delay:0.4s">
+        <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="#8b5cf6" stroke-width="1.5"/></svg></div>
+        <h4>MS Confirmed</h4><p>Mass spectrometry molecular weight confirmation on every batch</p>
+      </div>
+      <div class="glass cert-card fade-up" style="transition-delay:0.5s">
+        <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#f59e0b" stroke-width="1.8"/><path d="M9 22V12h6v10" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h4>UK Based</h4><p>Fast domestic dispatch — orders processed within 48 hours</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAYMENT METHODS -->
+  <section id="payment" style="background:var(--bg2)">
+    <div class="section-label">Secure Checkout</div>
+    <h2>Payment Methods</h2>
+    <p class="section-desc">All transactions are fully encrypted. Choose from our secure payment options at checkout.</p>
+
+    <div class="payment-grid">
+
+      <!-- Visa / Mastercard -->
+      <div class="glass payment-card fade-up">
+        <div class="payment-icon-wrap">
+          <svg width="90" height="44" viewBox="0 0 90 44" fill="none" aria-label="Visa and Mastercard">
+            <!-- Visa card -->
+            <rect x="0" y="4" width="52" height="36" rx="5" fill="#1434CB"/>
+            <text x="26" y="27" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="#fff" letter-spacing="1">VISA</text>
+            <!-- Mastercard circles -->
+            <circle cx="66" cy="22" r="14" fill="#EB001B"/>
+            <circle cx="80" cy="22" r="14" fill="#F79E1B" opacity="0.92"/>
+            <path d="M73 10.4a14 14 0 010 23.2 14 14 0 010-23.2z" fill="#FF5F00"/>
+          </svg>
+        </div>
+        <div class="payment-label">Card Payment</div>
+        <div class="payment-sub">Visa &amp; Mastercard<br>Credit &amp; Debit</div>
+      </div>
+
+      <!-- Bank Transfer -->
+      <div class="glass payment-card fade-up" style="transition-delay:0.1s">
+        <div class="payment-icon-wrap">
+          <svg width="56" height="44" viewBox="0 0 56 44" fill="none" aria-label="Bank Transfer">
+            <!-- Roof / triangle -->
+            <path d="M28 4L4 18h48L28 4z" fill="#c8a84c"/>
+            <!-- Columns -->
+            <rect x="8"  y="19" width="5" height="14" rx="1" fill="#c8a84c"/>
+            <rect x="17" y="19" width="5" height="14" rx="1" fill="#c8a84c"/>
+            <rect x="26" y="19" width="5" height="14" rx="1" fill="#c8a84c"/>
+            <rect x="35" y="19" width="5" height="14" rx="1" fill="#c8a84c"/>
+            <rect x="44" y="19" width="5" height="14" rx="1" fill="#c8a84c"/>
+            <!-- Base -->
+            <rect x="4" y="33" width="48" height="4" rx="1" fill="#c8a84c"/>
+            <!-- Ground -->
+            <rect x="2" y="37" width="52" height="3" rx="1" fill="rgba(200,168,76,0.4)"/>
+          </svg>
+        </div>
+        <div class="payment-label">Bank Transfer</div>
+        <div class="payment-sub">BACS &amp; Faster Payments<br>UK bank accounts</div>
+      </div>
+
+      <!-- Cryptocurrency -->
+      <div class="glass payment-card fade-up" style="transition-delay:0.2s">
+        <div class="payment-icon-wrap">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-label="Cryptocurrency">
+            <!-- Circle background -->
+            <circle cx="22" cy="22" r="21" fill="#F7931A"/>
+            <!-- Bitcoin B symbol -->
+            <text x="22" y="30" text-anchor="middle" font-family="Arial" font-weight="900" font-size="26" fill="#fff">₿</text>
+          </svg>
+        </div>
+        <div class="payment-label">Cryptocurrency</div>
+        <div class="payment-sub">Bitcoin &amp; more<br>accepted at checkout</div>
+      </div>
+
+    </div>
+
+    <div class="payment-secure-row">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M8 1L2 4v4c0 3.5 2.5 6.8 6 7.5C11.5 14.8 14 11.5 14 8V4L8 1z" stroke="#c8a84c" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M5.5 8l1.8 1.8 3.2-3.6" stroke="#c8a84c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      256-bit SSL encrypted &nbsp;·&nbsp; Your data is always protected &nbsp;·&nbsp; Secure checkout
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-layout">
+      <div class="contact-info">
+        <div class="section-label">Get in Touch</div>
+        <h2>Enquire About Our Products</h2>
+        <p>All products are supplied for research purposes only. Contact our team to discuss availability, pricing, and documentation requirements.</p>
+        <div class="contact-details">
+          <div class="contact-row">
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 3h12a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="#06b6d4" stroke-width="1.5"/><path d="M2 4l7 6 7-6" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div class="contact-text"><small>Email</small><span><a href="mailto:support@biohealthhackers.com" style="color:inherit;text-decoration:none">support@biohealthhackers.com</a></span></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 3a1 1 0 011-1h2.5l1 3-1.5 1.5a11 11 0 005.5 5.5L13 10.5l3 1V14a1 1 0 01-1 1C6.27 15 3 8.73 3 4z" stroke="#06b6d4" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+            <div class="contact-text"><small>Phone</small><span><a href="tel:07595591111" style="color:inherit;text-decoration:none">07595 591111</a></span></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4" stroke="#06b6d4" stroke-width="1.5"/><circle cx="9" cy="9" r="3.2" stroke="#06b6d4" stroke-width="1.5"/><circle cx="13" cy="5" r="0.8" fill="#06b6d4"/></svg></div>
+            <div class="contact-text"><small>Instagram</small><span><a href="https://instagram.com/peptidevaultuk" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">@peptidevaultuk</a></span></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7" stroke="#06b6d4" stroke-width="1.5"/><path d="M9 5v4l2.5 2.5" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div class="contact-text"><small>Dispatch</small><span>Within 48 hours</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass form-card fade-up">
+        <h3 style="font-family:var(--font-head);font-size:1.2rem;margin-bottom:1.6rem">Product Enquiry</h3>
+        <form id="quoteForm" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label for="fname">First Name</label><input type="text" id="fname" name="fname" placeholder="Jane" autocomplete="given-name" required /></div>
+            <div class="form-group"><label for="lname">Last Name</label><input type="text" id="lname" name="lname" placeholder="Smith" autocomplete="family-name" required /></div>
+          </div>
+          <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" placeholder="jane@example.com" autocomplete="email" required /></div>
+          <div class="form-group">
+            <label for="product">Product of Interest</label>
+            <select id="product" name="product">
+              <option value="">Select a product…</option>
+              <option>Selank 5mg</option>
+              <option>KPV 5mg</option>
+              <option>Snap-8 10mg</option>
+              <option>Melanotan II 10mg</option>
+              <option>Ipamorelin Pen</option>
+              <option>TB500 + BPC-157 Pen</option>
+              <option>VLS (Retatrutide) 20mg</option>
+              <option>GHK-Cu Pen</option>
+              <option>MOTS-C Pen</option>
+              <option>NAD+ Smartstrip</option>
+              <option>Multiple Products</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" placeholder="Your enquiry, quantity needed, research context…"></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 4l5 4-5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Send Enquiry
+          </button>
+          <p style="font-size:0.73rem;color:var(--muted);text-align:center;margin-top:1rem">Or contact us directly: <a href="mailto:support@biohealthhackers.com" style="color:var(--cyan)">support@biohealthhackers.com</a> · <a href="tel:07595591111" style="color:var(--cyan)">07595 591111</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <svg viewBox="0 0 34 34" fill="none" width="28" height="28" aria-hidden="true">
+            <circle cx="17" cy="17" r="15" stroke="url(#flg1)" stroke-width="2"/>
+            <path d="M11 17h3l2-5 3 10 2-5h2" stroke="url(#flg2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="flg1" x1="2" y1="2" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+              <linearGradient id="flg2" x1="11" y1="12" x2="25" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+            </defs>
+          </svg>
+          <div class="logo-text">BIO HEALTH<em>HACKERS</em></div>
+        </a>
+        <p>Premium biohacking peptides for those who demand the best. Every compound independently verified. For research purposes only.</p>
+      </div>
+      <div class="footer-col"><h5>Products</h5><ul><li><a href="#">Selank</a></li><li><a href="#">KPV</a></li><li><a href="#">Snap-8</a></li><li><a href="#">Melanotan II</a></li><li><a href="#">Ipamorelin</a></li></ul></div>
+      <div class="footer-col"><h5>More Products</h5><ul><li><a href="#">TB500 + BPC-157</a></li><li><a href="#">VLS Retatrutide</a></li><li><a href="#">GHK-Cu</a></li><li><a href="#">MOTS-C</a></li><li><a href="#">NAD+ Smartstrip</a></li></ul></div>
+      <div class="footer-col"><h5>Contact Us</h5><ul><li><a href="mailto:support@biohealthhackers.com">support@biohealthhackers.com</a></li><li><a href="tel:07595591111">07595 591111</a></li><li><a href="https://instagram.com/peptidevaultuk" target="_blank" rel="noopener noreferrer">@peptidevaultuk</a></li><li><a href="#">FAQ</a></li><li><a href="#">Shipping Info</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Bio Health Hackers. All rights reserved. For research use only — not for human consumption.</span>
+      <div style="display:flex;align-items:center;gap:0.5rem;">
+        <svg class="pay-icon-sm" width="36" height="22" viewBox="0 0 38 24" aria-label="Visa"><rect width="38" height="24" rx="4" fill="#1434CB"/><text x="19" y="17" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="#fff" letter-spacing="0.5">VISA</text></svg>
+        <svg class="pay-icon-sm" width="36" height="22" viewBox="0 0 38 24" aria-label="Mastercard"><rect width="38" height="24" rx="4" fill="#252525"/><circle cx="14" cy="12" r="8" fill="#EB001B"/><circle cx="24" cy="12" r="8" fill="#F79E1B" opacity="0.9"/><path d="M19 5.5a8 8 0 010 13 8 8 0 010-13z" fill="#FF5F00"/></svg>
+        <svg class="pay-icon-sm" width="36" height="22" viewBox="0 0 38 24" aria-label="Bank Transfer"><rect width="38" height="24" rx="4" fill="#0a1628" stroke="rgba(200,168,76,0.3)" stroke-width="1"/><path d="M19 4L7 11h24L19 4z" fill="#c8a84c"/><rect x="9" y="12" width="3" height="7" rx="0.5" fill="#c8a84c"/><rect x="14" y="12" width="3" height="7" rx="0.5" fill="#c8a84c"/><rect x="19" y="12" width="3" height="7" rx="0.5" fill="#c8a84c"/><rect x="24" y="12" width="3" height="7" rx="0.5" fill="#c8a84c"/><rect x="7" y="19" width="24" height="2" rx="0.5" fill="#c8a84c"/></svg>
+        <svg class="pay-icon-sm" width="36" height="22" viewBox="0 0 38 24" aria-label="Crypto"><rect width="38" height="24" rx="4" fill="#F7931A"/><text x="19" y="18" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="#fff">₿</text></svg>
+      </div>
+      <div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Disclaimer</a></div>
+    </div>
+  </footer>
+
+  <!-- BASKET DRAWER -->
+  <div id="cartOverlay" class="cart-overlay">
+    <div class="cart-drawer" role="dialog" aria-label="Shopping basket">
+      <div class="cart-head">
+        <div class="cart-head-left">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M2.5 2.5h2l2.5 10h8.5l2-6.5H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="8" cy="16.5" r="1.3" fill="currentColor"/>
+            <circle cx="13.5" cy="16.5" r="1.3" fill="currentColor"/>
+          </svg>
+          <h3>Your Basket</h3>
+          <span class="cart-item-count" id="cartItemCount">0 items</span>
+        </div>
+        <button class="cart-x" id="cartClose" aria-label="Close basket">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="cart-body" id="cartBody"></div>
+
+      <div class="cart-foot" id="cartFoot" style="display:none">
+        <div class="cart-total-row">
+          <span class="cart-total-label">Order Total</span>
+          <span class="cart-total-val" id="cartTotalVal">£0</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-bottom:0.8rem;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;color:#c8a84c;">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 3h9v7H1zM10 5h3l2 2v3h-5V5z" stroke="#c8a84c" stroke-width="1.4" stroke-linejoin="round"/><circle cx="4" cy="11.5" r="1.2" fill="#c8a84c"/><circle cx="12" cy="11.5" r="1.2" fill="#c8a84c"/></svg>
+          FREE NEXT DAY SHIPPING · MON–FRI · UK
+        </div>
+        <button class="btn btn-add-cart cart-checkout" id="cartCheckoutBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a8 8 0 00-.57-.01c-.198 0-.52.074-.792.372-1.04 1.016-1.04 2.479 0 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="currentColor"/><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.34 5L2 22l5.14-1.32C8.56 21.54 10.23 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          Order via WhatsApp
+        </button>
+        <button class="cart-clear" id="cartClearBtn">Clear basket</button>
+        <div style="display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:0.8rem;padding-top:0.8rem;border-top:1px solid var(--border);">
+          <!-- Visa -->
+          <svg class="pay-icon-sm" width="38" height="24" viewBox="0 0 38 24" aria-label="Visa"><rect width="38" height="24" rx="4" fill="#1434CB"/><text x="19" y="17" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="#fff" letter-spacing="0.5">VISA</text></svg>
+          <!-- MC -->
+          <svg class="pay-icon-sm" width="38" height="24" viewBox="0 0 38 24" aria-label="Mastercard"><rect width="38" height="24" rx="4" fill="#252525"/><circle cx="14" cy="12" r="8" fill="#EB001B"/><circle cx="24" cy="12" r="8" fill="#F79E1B" opacity="0.9"/><path d="M19 5.5a8 8 0 010 13 8 8 0 010-13z" fill="#FF5F00"/></svg>
+          <!-- Bank -->
+          <svg class="pay-icon-sm" width="38" height="24" viewBox="0 0 38 24" aria-label="Bank Transfer"><rect width="38" height="24" rx="4" fill="#0a1628"/><path d="M19 4L7 11h24L19 4z" fill="#c8a84c"/><rect x="9" y="12" width="3" height="7" rx="0.5" fill="#c8a84c"/><rect x="14" y="12" width="3" height="7" rx="0.5" fill="#c8a84c"/><rect x="19" y="12" width="3" height="7" rx="0.5" fill="#c8a84c"/><rect x="24" y="12" width="3" height="7" rx="0.5" fill="#c8a84c"/><rect x="7" y="19" width="24" height="2" rx="0.5" fill="#c8a84c"/></svg>
+          <!-- Bitcoin -->
+          <svg class="pay-icon-sm" width="38" height="24" viewBox="0 0 38 24" aria-label="Crypto"><rect width="38" height="24" rx="4" fill="#F7931A"/><text x="19" y="18" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="#fff">₿</text></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div id="productModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close product detail">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="modal-img-side">
+        <div class="modal-img-bg">
+          <div class="modal-img-bg-name" id="modalImgBgName"></div>
+        </div>
+        <img id="modalImg" src="" alt="" />
+      </div>
+
+      <div class="modal-body-side">
+        <span id="modalBadge" class="product-badge"></span>
+        <div id="modalProductName" class="modal-product-name"></div>
+        <div id="modalDose"        class="modal-product-dose"></div>
+        <div id="modalPrice"       class="modal-product-price"></div>
+        <div class="modal-divider"></div>
+        <p   id="modalDesc"        class="modal-product-desc"></p>
+        <ul  id="modalIncludes"    class="product-includes"></ul>
+        <div id="modalTags"        class="tag-list"></div>
+        <div class="modal-meta-row">
+          <div><div class="meta-label">Purity</div><div id="modalPurity" class="meta-value"></div></div>
+          <div><div class="meta-label">Format</div><div id="modalFormat" class="meta-value"></div></div>
+        </div>
+        <div class="modal-btn-row">
+          <button class="btn btn-add-cart" id="modalBuyBtn">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M1 1h2l1.5 7h7l1-5H4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="13" r="1" fill="currentColor"/><circle cx="11" cy="13" r="1" fill="currentColor"/></svg>
+            Add to Basket
+          </button>
+          <a href="#contact" class="btn btn-ghost modal-enquire-btn" id="modalEnquireBtn">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2 7.5h11M9 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Enquire
+          </a>
+        </div>
+        <p class="modal-fine-print">*For research purposes only. Not for human consumption. UK sales only.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ── NAV ── */
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', false);
+    }));
+    const navCta = document.getElementById('navCta');
+    window.addEventListener('scroll', () => { navCta.style.display = window.scrollY > 400 ? 'inline-flex' : 'none'; }, { passive: true });
+
+    /* ── SCROLL FADE ── */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.purity-fill[data-width]').forEach(b => { b.style.width = b.dataset.width + '%'; });
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+    document.querySelectorAll('.purity-fill[data-width]').forEach(b => { b.style.width = '0%'; });
+
+    /* ── COUNTER ── */
+    function animCount(el, target) {
+      const dur = 1800, start = performance.now(), dec = target % 1 !== 0 ? 1 : 0;
+      (function tick(now) {
+        const t = Math.min((now - start) / dur, 1);
+        const e = t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2,2)/2;
+        el.textContent = dec ? (e*target).toFixed(1) : Math.round(e*target).toLocaleString();
+        if (t < 1) requestAnimationFrame(tick);
+      })(start);
+    }
+    const statsObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.querySelectorAll('[data-count]').forEach(el => animCount(el, parseFloat(el.dataset.count)));
+        statsObs.unobserve(e.target);
+      });
+    }, { threshold: 0.5 });
+    const heroStats = document.querySelector('.hero-stats');
+    if (heroStats) statsObs.observe(heroStats);
+
+    /* ── FILTER TABS ── */
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+        tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+        const f = tab.dataset.filter;
+        document.querySelectorAll('.peptide-card').forEach(c => {
+          c.classList.toggle('hidden', f !== 'all' && c.dataset.category !== f);
+        });
+      });
+    });
+
+    /* ── FORM ── */
+    document.getElementById('quoteForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type=submit]');
+      btn.textContent = 'Enquiry Sent!';
+      btn.style.background = 'linear-gradient(135deg,#059669,#047857)';
+      btn.disabled = true;
+    });
+
+    /* ── PRODUCT DATA ── */
+    const PRODUCTS = {
+      selank:       { name:'Selank',         vialPrice:40,  penPrice:55,  price:'From £40',   priceClass:'', img:'images/selank.jpg',       badge:'Vial & Pen',               badgeClass:'badge-orange', desc:'Synthetic heptapeptide analog of tuftsin. Studied for GABA-A receptor modulation, anxiolytic properties, and BDNF support in vitro.',                                                                     includes:['Lyophilized Vial (5mg) — £40','Pen Injector (5mg) — £55'],                                     tags:[['Nootropic','tag-gold'],['Anxiolytic','tag-violet']],                          purity:'>99%', format:'Vial · Pen Injector' },
+      kpv:          { name:'KPV',             vialPrice:50,  penPrice:65,  price:'From £50',   priceClass:'', img:'images/kpv.jpg',           badge:'Vial & Pen',               badgeClass:'badge-blue',   desc:'Anti-inflammatory tripeptide (Lys-Pro-Val) derived from α-MSH. Studied for gut inflammation modulation, wound healing, and skin barrier research.',                                                      includes:['Lyophilized Vial (5mg) — £50','Pen Injector (5mg) — £65'],                                     tags:[['Anti-inflammatory','tag-cyan'],['Gut Health','tag-violet']],                  purity:'>99%', format:'Vial · Pen Injector' },
+      snap8:        { name:'Snap-8',          vialPrice:60,  penPrice:75,  price:'From £60',   priceClass:'', img:'images/snap8.jpg',         badge:'Vial & Pen',               badgeClass:'badge-orange', desc:'Octapeptide analog of Argireline. Studied for SNARE complex inhibition and expression line reduction in cosmetic peptide research.',                                                                      includes:['Lyophilized Vial (10mg) — £60','Pen Injector (10mg) — £75'],                                   tags:[['Cosmetic Research','tag-gold'],['Anti-aging','tag-violet']],                  purity:'>99%', format:'Vial · Pen Injector' },
+      melanotan:    { name:'Melanotan II',                                 price:'£50',        priceClass:'', img:'images/melanotan.jpg',     badge:'Extended Life Nasal Spray',badgeClass:'badge-gold',   desc:'Cyclic lactam analog of α-MSH. Potent MC1R–MC4R agonist studied for pigmentation pathways, appetite regulation, and melanocortin receptor biology.',                                                    includes:['Contains 40 sprays per bottle','10mg Melanotan II','Extended life formulation'],                                                   tags:[['MC1R Agonist','tag-gold'],['Pigmentation','tag-cyan']],                       purity:'98%+', format:'Nasal Spray · 40 sprays',          dose:'10mg · Nasal Spray' },
+      ipamorelin:   { name:'Ipamorelin',      vialPrice:55,  penPrice:70,  price:'From £55',   priceClass:'', img:'images/ipamorelin.jpg',   badge:'Vial & Pen',               badgeClass:'badge-cyan',   desc:'Selective GH secretagogue and ghrelin receptor agonist. Studied for growth hormone release, lean body composition, sleep quality enhancement, and recovery.*',                                            includes:['Lyophilized Vial (10mg) — £55','Pen Injector (10mg) — £70'],                                   tags:[['GH Secretagogue','tag-cyan'],['Recovery','tag-violet']],                      purity:'>99%', format:'Vial · Pen Injector' },
+      tb500bpc157:  { name:'TB500 + BPC-157', vialPrice:75,  penPrice:90,  price:'From £75',   priceClass:'', img:'images/tb500-bpc157.jpg', badge:'Vial & Pen',               badgeClass:'badge-cyan',   desc:'Combined Thymosin β4 fragment and Body Protection Compound. Studied for tissue repair, tendon healing, and modulation of healthy inflammatory response.*',                                                 includes:['Lyophilized Vial (5mg/5mg) — £75','Pen Injector (5mg/5mg) — £90'],                             tags:[['Regenerative','tag-gold'],['Tissue Repair','tag-cyan']],                      purity:'>99%', format:'Vial · Pen Injector' },
+      vls:          { name:'VLS (Retatrutide)',                             price:'From £160',  priceClass:'', img:'images/vls.jpg',           badge:'Prefilled Pen',            badgeClass:'badge-orange', desc:'Triple GIP/GLP-1/glucagon receptor agonist. Retatrutide-based prefilled pen for metabolic, body composition, and GLP-1 pathway research with adjustable dosing.',                                         includes:['20mg — £160','30mg — £180','40mg — £200','4 × single-use disposable needles included','For subcutaneous use only'],                  tags:[['GLP-1','tag-cyan'],['GIP/Glucagon','tag-violet'],['Metabolic','tag-gold']],   purity:'>98%', format:'Prefilled Pen · 6.66mg/ml',        dose:'20mg / 30mg / 40mg · Pen' },
+      ghkcu:        { name:'GHK-Cu',          vialPrice:35,  penPrice:50,  price:'From £35',   priceClass:'', img:'images/ghk-cu.jpg',       badge:'Vial & Pen',               badgeClass:'badge-cyan',   desc:'Copper-binding tripeptide (Gly-His-Lys) occurring naturally in human plasma. Studied for skin regeneration, collagen synthesis, barrier health, and antioxidant activity.*',                              includes:['Lyophilized Vial (50mg) — £35','Pen Injector (50mg in 3ml) — £50'],                             tags:[['Skin Health','tag-violet'],['Collagen','tag-cyan'],['Anti-aging','tag-gold']], purity:'>99%', format:'Vial · Pen Injector' },
+      motsc:        { name:'MOTS-C',          vialPrice:55,  penPrice:70,  price:'From £55',   priceClass:'', img:'images/motsc.jpg',         badge:'Vial & Pen',               badgeClass:'badge-cyan',   desc:'Mitochondrial ORF of 12S rRNA-c. Studied for metabolic regulation, insulin sensitivity, cellular energy, and physical endurance.*',                                                                         includes:['Lyophilized Vial (10mg) — £55','Pen Injector (10mg) — £70'],                                   tags:[['Mitochondrial','tag-cyan'],['Performance','tag-gold'],['Metabolic','tag-violet']], purity:'>99%', format:'Vial · Pen Injector' },
+      glutathione:  { name:'Glutathione',     vialPrice:120, penPrice:75,  price:'From £75',   priceClass:'', img:'images/glutathione.jpg',  badge:'Vial & Pen',               badgeClass:'badge-violet', desc:'Master antioxidant tripeptide (Gly-Cys-Glu). Studied for oxidative stress reduction, immune support, skin brightening, and cellular detoxification research.*',                                          includes:['Pen Injector (3ml) — £75','Lyophilized Vial (8ml) — £120'],                                     tags:[['Antioxidant','tag-violet'],['Immune Support','tag-cyan'],['Detox','tag-gold']], purity:'>99%', format:'Pen 3ml · Vial 8ml' },
+      mt2:          { name:'MT2 Vial',          mt2Doses:[{label:'10mg',vialPrice:40,penPrice:65},{label:'20mg',vialPrice:55,penPrice:80}], price:'From £40', priceClass:'', img:'images/mt2.jpg', badge:'Vial & Pen', badgeClass:'badge-gold', desc:'Melanotan II lyophilized vial. Cyclic lactam analog of α-MSH studied for melanocortin receptor research, pigmentation pathways, and appetite regulation.*', includes:['10mg Vial £40 · 10mg Pen £65','20mg Vial £55 · 20mg Pen £80','Purity >99% · HPLC verified'], tags:[['MC1R Agonist','tag-gold'],['Pigmentation','tag-cyan']], purity:'>99%', format:'Vial · Pen Injector' },
+      bacwater:     { name:'Bacteriostatic Water',                              price:'£10',        priceClass:'', img:'images/bacwater.jpg',      badge:'Add-On',                   badgeClass:'badge-blue',   desc:'Pharmaceutical-grade bacteriostatic water (0.9% benzyl alcohol) for reconstituting lyophilized peptide compounds. Sterile 2ml vial.',                                                                   includes:['2ml sterile bacteriostatic water','0.9% benzyl alcohol preserved','For reconstitution use only'],                                    tags:[['Sterile','tag-cyan'],['Reconstitution','tag-violet']],                        purity:'Pharmaceutical grade', format:'2ml Vial', dose:'2ml · Add-On' },
+      nadsmartstrip:{ name:'NAD+ Smartstrip™',                             price:'£50',        priceClass:'', img:'images/nad-smartstrip.jpg',badge:'Oral Strips',              badgeClass:'badge-teal',   desc:'Patented SMART oral strips delivering NAD+ sublingually — 4× faster absorption than pills. SpeedRelease technology. Vegan friendly. 30-day supply.',                                                      includes:['30 SpeedRelease fast-absorbing strips','Vegan friendly · 4× faster than pills','Promotes vascular health'],                         tags:[['NAD+','tag-cyan'],['Biohacking','tag-violet'],['Energy','tag-gold']],          purity:'Pharmaceutical grade', format:'30 Oral Strips · 100mg each', dose:'30 × 100mg · Oral Strips' }
+    };
+
+    /* ── AUTO ASSIGN data-product + INJECT PRICE + FORMAT TOGGLE ── */
+    const nameMap = {
+      'SELANK':'selank','KPV':'kpv','SNAP-8':'snap8',
+      'MELANOTAN II':'melanotan','IPAMORELIN':'ipamorelin',
+      'TB500 + BPC-157':'tb500bpc157','VLS':'vls',
+      'GHK-CU':'ghkcu','MOTS-C':'motsc','NAD+ SMARTSTRIP':'nadsmartstrip',
+      'GLUTATHIONE':'glutathione',
+      'MT2 VIAL':'mt2',
+      'BACTERIOSTATIC WATER':'bacwater'
+    };
+
+    document.querySelectorAll('.peptide-card').forEach(card => {
+      const phName = card.querySelector('.ph-name');
+      if (!phName) return;
+      const key = nameMap[phName.textContent.trim()];
+      if (!key) return;
+      const p = PRODUCTS[key];
+      card.dataset.product = key;
+      card.dataset.selectedFmt = p.vialPrice ? 'vial' : 'single';
+
+      // Inject price display
+      const dosePill = card.querySelector('.dose-pill');
+      if (dosePill) {
+        const priceEl = document.createElement('div');
+        priceEl.className = 'card-price';
+        priceEl.id = 'cp_' + key;
+        priceEl.textContent = p.price;
+        dosePill.insertAdjacentElement('afterend', priceEl);
+      }
+
+      // View-details hint
+      const enquireBtn = card.querySelector('.btn-ghost');
+      if (enquireBtn) {
+        const hint = document.createElement('div');
+        hint.className = 'view-detail';
+        hint.innerHTML = '<svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1.5 6.5h10M7.5 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> View full details';
+        enquireBtn.insertAdjacentElement('beforebegin', hint);
+      }
+    });
+
+    /* ── MODAL LOGIC ── */
+    const modal   = document.getElementById('productModal');
+    const mClose  = document.getElementById('modalClose');
+    let lastFocus = null;
+
+    function openModal(key) {
+      const p = PRODUCTS[key];
+      if (!p || !modal) return;
+      lastFocus = document.activeElement;
+
+      // Image
+      const img = document.getElementById('modalImg');
+      const bg  = document.getElementById('modalImgBgName');
+      bg.textContent = p.name;
+      img.style.opacity = '0';
+      img.alt = p.name + ' product image';
+      const src3d = p._img3d || p.img;
+      img.src = src3d;
+      img.style.display = 'block';
+      img.onload  = () => { img.style.transition = 'opacity 0.3s'; img.style.opacity = '1'; };
+      img.onerror = () => {
+        if (p._img3d && img.src !== p._img3d) { img.onerror = null; img.src = p._img3d; }
+        else { img.style.display = 'none'; }
+      };
+
+      // Badge
+      const badge = document.getElementById('modalBadge');
+      badge.textContent = p.badge;
+      badge.className   = 'product-badge ' + p.badgeClass;
+
+      // Text fields
+      document.getElementById('modalProductName').textContent = p.name;
+      document.getElementById('modalDose').textContent        = p.dose;
+      document.getElementById('modalDesc').textContent        = p.desc;
+      document.getElementById('modalPurity').textContent      = p.purity;
+      document.getElementById('modalFormat').textContent      = p.format;
+
+      const priceEl = document.getElementById('modalPrice');
+      priceEl.textContent = p.price;
+      priceEl.className   = 'modal-product-price' + (p.priceClass ? ' ' + p.priceClass : '');
+
+      // Includes list
+      document.getElementById('modalIncludes').innerHTML = p.includes.map(item => `
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M2 7l3.5 3.5L12 3" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>${item}</li>`).join('');
+
+      // Tags
+      document.getElementById('modalTags').innerHTML = p.tags.map(([label, cls]) =>
+        `<span class="tag ${cls}">${label}</span>`).join('');
+
+      // Variant list in modal (replaces any format toggle)
+      const existingToggle = document.getElementById('modalFmtToggle');
+      if (existingToggle) existingToggle.remove();
+      const mVariantList = buildVariantList(key, p, true);
+      mVariantList.id = 'modalFmtToggle';
+      document.getElementById('modalPrice').insertAdjacentElement('afterend', mVariantList);
+      document.getElementById('modalBuyBtn').style.display = 'none';
+
+      // Pre-select product in contact form
+      document.getElementById('modalEnquireBtn').dataset.productKey = key;
+
+      document.body.style.overflow = 'hidden';
+      modal.classList.add('open');
+      mClose.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    }
+
+    /* ── SHOPPING BASKET ── */
+    const CART_KEY = 'pvuk_cart';
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch {}
+
+    function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+
+    function cartCount() { return cart.reduce((s, i) => s + i.qty, 0); }
+    function cartTotal() { return cart.reduce((s, i) => s + i.price * i.qty, 0); }
+
+    function updateBadge() {
+      const n = cartCount();
+      const badge = document.getElementById('cartBadge');
+      const label = document.getElementById('cartItemCount');
+      badge.textContent = n;
+      badge.classList.toggle('show', n > 0);
+      if (label) label.textContent = n + (n === 1 ? ' item' : ' items');
+    }
+
+    function addItem(key, variant, variantLabel, price) {
+      const lid = variant ? key + '__' + variant : key;
+      const existing = cart.find(i => i.lid === lid);
+      if (existing) { existing.qty++; }
+      else {
+        const p = PRODUCTS[key];
+        cart.push({ lid, key, name: p.name, variant: variantLabel || null, price, img: p.img, qty: 1 });
+      }
+      saveCart(); renderCart(); updateBadge();
+    }
+
+    function setQty(lid, delta) {
+      const item = cart.find(i => i.lid === lid);
+      if (!item) return;
+      item.qty = Math.max(1, item.qty + delta);
+      saveCart(); renderCart(); updateBadge();
+    }
+
+    function removeItem(lid) {
+      cart = cart.filter(i => i.lid !== lid);
+      saveCart(); renderCart(); updateBadge();
+    }
+
+    function renderCart() {
+      const body  = document.getElementById('cartBody');
+      const foot  = document.getElementById('cartFoot');
+      const total = document.getElementById('cartTotalVal');
+      if (!body) return;
+
+      if (cart.length === 0) {
+        body.innerHTML = `<div class="cart-empty-state">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+            <path d="M8 8h6l8 28h26l6-18H18" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="50" r="4" fill="#64748b"/><circle cx="42" cy="50" r="4" fill="#64748b"/>
+          </svg>
+          <p>Your basket is empty.<br>Add products to get started.</p>
+        </div>`;
+        foot.style.display = 'none';
+        return;
+      }
+
+      foot.style.display = 'block';
+      total.textContent = '£' + cartTotal().toFixed(2).replace(/\.00$/, '');
+
+      body.innerHTML = cart.map(item => {
+        const lineTotal = '£' + (item.price * item.qty).toFixed(2).replace(/\.00$/, '');
+        return `<div class="cart-line">
+          <img class="cart-line-img" src="${item.img}" alt="${item.name}"
+            onerror="this.outerHTML='<div class=\\'cart-line-img-ph\\'>${item.name.substring(0,6)}</div>'">
+          <div class="cart-line-info">
+            <div class="cart-line-name">${item.name}</div>
+            ${item.variant ? `<div class="cart-line-sub">${item.variant}</div>` : ''}
+            <div class="cart-line-price">${lineTotal}</div>
+          </div>
+          <div class="cart-qty-ctrl">
+            <button class="qty-btn" data-lid="${item.lid}" data-d="-1">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" data-lid="${item.lid}" data-d="1">+</button>
+          </div>
+          <button class="cart-rm" data-lid="${item.lid}" aria-label="Remove ${item.name}">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 2.5l10 10M12.5 2.5l-10 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+        </div>`;
+      }).join('');
+
+      body.querySelectorAll('.qty-btn').forEach(b =>
+        b.addEventListener('click', e => { e.stopPropagation(); setQty(b.dataset.lid, parseInt(b.dataset.d)); }));
+      body.querySelectorAll('.cart-rm').forEach(b =>
+        b.addEventListener('click', e => { e.stopPropagation(); removeItem(b.dataset.lid); }));
+    }
+
+    /* Cart open / close */
+    const cartOverlay = document.getElementById('cartOverlay');
+    function openCart()  { renderCart(); cartOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeCart() { cartOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+    document.getElementById('navCartBtn').addEventListener('click', openCart);
+    document.getElementById('cartClose').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', e => { if (e.target === cartOverlay) closeCart(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && cartOverlay.classList.contains('open')) closeCart(); });
+
+    document.getElementById('cartClearBtn').addEventListener('click', () => {
+      if (confirm('Clear your basket?')) { cart = []; saveCart(); renderCart(); updateBadge(); }
+    });
+
+    /* Checkout → WhatsApp order summary */
+    document.getElementById('cartCheckoutBtn').addEventListener('click', () => {
+      if (!cart.length) return;
+      const lines = cart.map(i =>
+        `• ${i.name}${i.variant ? ' (' + i.variant + ')' : ''} x${i.qty} — £${(i.price*i.qty).toFixed(2).replace(/\.00$/,'')}`
+      ).join('\n');
+      const msg = encodeURIComponent(
+        `Hi, I'd like to place an order:\n\n${lines}\n\nTotal: £${cartTotal().toFixed(2).replace(/\.00$/,'')}\n\nPlease confirm availability and payment.`
+      );
+      window.open('https://wa.me/447595591111?text=' + msg, '_blank', 'noopener,noreferrer');
+    });
+
+    /* ── UNIFIED VARIANT LIST BUILDER ── */
+    function buildVariantList(key, p, forModal) {
+      const list = document.createElement('div');
+      list.className = 'variant-list';
+      let variants = [];
+      if (key === 'mt2') {
+        variants = [
+          { lid:'mt2_10mg_vial', label:'10mg Vial', price:40 },
+          { lid:'mt2_10mg_pen',  label:'10mg Pen',  price:65 },
+          { lid:'mt2_20mg_vial', label:'20mg Vial', price:55 },
+          { lid:'mt2_20mg_pen',  label:'20mg Pen',  price:80 },
+        ];
+      } else if (key === 'vls') {
+        variants = [
+          { lid:'vls_20', label:'Pen · 20mg', price:160 },
+          { lid:'vls_30', label:'Pen · 30mg', price:180 },
+          { lid:'vls_40', label:'Pen · 40mg', price:200 },
+        ];
+      } else if (key === 'glutathione') {
+        variants = [
+          { lid:'glutathione_pen',  label:'Pen (3ml)',  price: p.penPrice  },
+          { lid:'glutathione_vial', label:'Vial (8ml)', price: p.vialPrice },
+        ];
+      } else if (p.vialPrice && p.penPrice) {
+        variants = [
+          { lid: key + '_vial', label:'Vial', price: p.vialPrice },
+          { lid: key + '_pen',  label:'Pen',  price: p.penPrice  },
+        ];
+      } else {
+        const price = parseFloat((p.price || '0').replace(/[^0-9.]/g,'')) || 0;
+        const label = key === 'nadsmartstrip' ? '30 Oral Strips'
+                    : key === 'melanotan'     ? 'Nasal Spray (40 sprays)'
+                    : key === 'bacwater'      ? '2ml Sterile Vial'
+                    : p.format || 'Standard';
+        variants = [{ lid: key, label, price }];
+      }
+      variants.forEach(v => {
+        const row = document.createElement('div'); row.className = 'variant-row';
+        const info = document.createElement('div'); info.className = 'variant-info';
+        info.innerHTML = `<div class="variant-name">${v.label}</div>`;
+        const px = document.createElement('div'); px.className = 'variant-price';
+        px.textContent = '£' + v.price;
+        const btn = document.createElement('button'); btn.className = 'variant-add';
+        btn.textContent = '+ Add';
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          addItem(key, v.lid, p.name + ' · ' + v.label, v.price);
+          if (forModal) setTimeout(openCart, 350); else openCart();
+          btn.textContent = '✓ Added'; btn.classList.add('added');
+          setTimeout(() => { btn.textContent = '+ Add'; btn.classList.remove('added'); }, 1400);
+        });
+        row.appendChild(info); row.appendChild(px); row.appendChild(btn);
+        list.appendChild(row);
+      });
+      return list;
+    }
+
+    /* Inject variant lists onto every card */
+    document.querySelectorAll('.peptide-card[data-product]').forEach(card => {
+      const key = card.dataset.product;
+      const p   = PRODUCTS[key];
+      if (!p) return;
+      const existing = card.querySelector('.btn-ghost[href="#contact"]');
+      if (!existing) return;
+      existing.replaceWith(buildVariantList(key, p, false));
+    });
+
+    // Card click → open modal
+    document.querySelectorAll('.peptide-card[data-product]').forEach(card => {
+      card.addEventListener('click', e => {
+        if (e.target.closest('a[href="#contact"]')) return;
+        if (e.target.closest('.btn-add-cart')) return;
+        if (e.target.closest('select')) return;
+        openModal(card.dataset.product);
+      });
+    });
+
+    // Close triggers
+    mClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    // Modal enquire button → close + scroll to contact + pre-select product
+    document.getElementById('modalEnquireBtn').addEventListener('click', e => {
+      const key = e.currentTarget.dataset.productKey;
+      closeModal();
+      if (key && PRODUCTS[key]) {
+        const sel = document.getElementById('product');
+        if (sel) {
+          const name = PRODUCTS[key].name.toLowerCase();
+          for (const opt of sel.options) {
+            if (opt.text.toLowerCase().includes(name.split(' ')[0])) { sel.value = opt.value; break; }
+          }
+        }
+      }
+      setTimeout(() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }), 150);
+      e.preventDefault();
+    });
+
+    /* ── 3D PRODUCT IMAGE GENERATOR ── */
+    (function () {
+      const SZ = 600;
+      function mk() { const c = document.createElement('canvas'); c.width = SZ; c.height = SZ; return [c, c.getContext('2d')]; }
+
+      function hex2rgb(h) { const n = parseInt(h.replace('#',''), 16); return [(n>>16)&255,(n>>8)&255,n&255]; }
+      function lighten(h, a) { return hex2rgb(h).map(v => Math.min(255, v+a)); }
+      function lc(h, a) { const [r,g,b] = lighten(h,a); return `rgb(${r},${g},${b})`; }
+      function dc(h, a) { return lc(h, -a); }
+
+      function bg(g, col, glow) {
+        // Clean dark-to-slightly-lighter gradient — no grid, no noise
+        const base = g.createLinearGradient(0, 0, SZ, SZ);
+        base.addColorStop(0, col);
+        base.addColorStop(1, '#030208');
+        g.fillStyle = base; g.fillRect(0,0,SZ,SZ);
+        // Subtle centered glow only
+        const rd = g.createRadialGradient(SZ*.45, SZ*.38, 0, SZ*.45, SZ*.38, SZ*.55);
+        rd.addColorStop(0, `rgba(${glow},.14)`);
+        rd.addColorStop(.6, `rgba(${glow},.03)`);
+        rd.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = rd; g.fillRect(0,0,SZ,SZ);
+      }
+
+      function dShadow(g,cx,y,rx,ry){
+        g.save(); g.shadowBlur=35; g.shadowColor='rgba(0,0,0,.55)'; g.shadowOffsetY=10;
+        g.beginPath(); g.ellipse(cx,y,rx,ry,0,0,Math.PI*2);
+        g.fillStyle='rgba(0,0,0,.25)'; g.fill(); g.restore();
+      }
+
+      /* ── VIAL ── */
+      function vial(g, cfg) {
+        bg(g,cfg.bg,cfg.glow);
+        const cx=SZ/2, vW=130, vH=288, vR=vW/2;
+        const vT=SZ/2-vH/2+8, vB=SZ/2+vH/2+8;
+        dShadow(g,cx,vB+22,vR*.85,16);
+
+        // Glass body
+        g.save(); g.shadowBlur=28; g.shadowColor=`rgba(${cfg.glow},.25)`;
+        const gl=g.createLinearGradient(cx-vR,0,cx+vR,0);
+        gl.addColorStop(0,'rgba(190,225,255,.18)'); gl.addColorStop(.1,'rgba(215,238,255,.32)');
+        gl.addColorStop(.38,'rgba(205,235,255,.07)'); gl.addColorStop(.62,'rgba(195,230,255,.06)');
+        gl.addColorStop(.9,'rgba(212,237,255,.26)'); gl.addColorStop(1,'rgba(180,218,255,.12)');
+        g.beginPath(); g.moveTo(cx-vR,vT+38); g.lineTo(cx-vR,vB-vR);
+        g.arc(cx,vB-vR,vR,Math.PI,0,false); g.lineTo(cx+vR,vT+38); g.closePath();
+        g.fillStyle=gl; g.fill(); g.restore();
+
+        // Powder at bottom
+        const pg=g.createRadialGradient(cx,vB-vR-5,0,cx,vB-vR,vR);
+        pg.addColorStop(0,'#e8f0f8'); pg.addColorStop(1,'#c8d8e8');
+        g.beginPath(); g.ellipse(cx,vB-vR-2,vR-9,13,0,0,Math.PI*2); g.fillStyle=pg; g.fill();
+
+        // Label
+        const lY=SZ/2-78, lH=154;
+        g.save(); g.beginPath(); g.rect(cx-vR+2,lY,vW-4,lH); g.clip();
+        const lb=g.createLinearGradient(cx-vR+2,0,cx+vR-2,0);
+        lb.addColorStop(0,'#ecf2f8'); lb.addColorStop(.15,'#fff'); lb.addColorStop(.85,'#fff'); lb.addColorStop(1,'#e4edf6');
+        g.fillStyle=lb; g.fillRect(cx-vR+2,lY,vW-4,lH);
+        g.fillStyle=cfg.cap; g.fillRect(cx-vR+2,lY,vW-4,24);
+        g.fillStyle='#fff'; g.font='bold 10px Arial'; g.textAlign='center'; g.fillText('BIO HEALTH HACKERS',cx,lY+16);
+        g.fillStyle='#0f172a'; g.font=`bold ${cfg.name.length>6?25:31}px Arial`; g.fillText(cfg.name,cx,lY+77);
+        g.fillStyle='#475569'; g.font='bold 14px Arial'; g.fillText(cfg.dose,cx,lY+100);
+        g.fillStyle=cfg.cap; g.font='bold 10px Arial'; g.fillText('PURITY '+cfg.purity,cx,lY+120);
+        g.fillStyle='#94a3b8'; g.font='9px Arial'; g.fillText('FOR RESEARCH ONLY',cx,lY+140);
+        g.restore();
+        // Label side curve shadows
+        [[cx-vR+2,25,'rgba(0,0,0,.22)'],[cx+vR-27,-25,'rgba(0,0,0,.2)']].forEach(([x,off,col])=>{
+          const s=g.createLinearGradient(x,0,x+25,0);
+          s.addColorStop(off<0?1:0,col); s.addColorStop(off<0?0:1,'rgba(0,0,0,0)');
+          g.fillStyle=s; g.fillRect(x,lY,25,lH);
+        });
+
+        // Stopper
+        const stY=vT+38-22;
+        const stG=g.createLinearGradient(cx-vR+8,0,cx+vR-8,0);
+        stG.addColorStop(0,'#1e293b'); stG.addColorStop(.5,'#334155'); stG.addColorStop(1,'#1e293b');
+        g.fillStyle=stG; g.fillRect(cx-vR+8,stY,vW-16,22);
+
+        // Cap
+        const capY=vT-52;
+        g.save(); g.shadowBlur=18; g.shadowColor='rgba(0,0,0,.4)';
+        const cG=g.createLinearGradient(cx-vR-5,0,cx+vR+5,0);
+        cG.addColorStop(0,dc(cfg.cap,25)); cG.addColorStop(.18,lc(cfg.cap,28));
+        cG.addColorStop(.5,cfg.cap); cG.addColorStop(.82,lc(cfg.cap,18)); cG.addColorStop(1,dc(cfg.cap,25));
+        g.beginPath(); g.roundRect(cx-vR-5,capY,vW+10,stY-capY+22,[10,10,0,0]);
+        g.fillStyle=cG; g.fill(); g.restore();
+        // Cap shine
+        const cs=g.createLinearGradient(0,capY,0,capY+18);
+        cs.addColorStop(0,'rgba(255,255,255,.38)'); cs.addColorStop(1,'rgba(255,255,255,0)');
+        g.beginPath(); g.roundRect(cx-vR-5,capY,vW+10,18,[10,10,0,0]); g.fillStyle=cs; g.fill();
+        // Flip button
+        const bG=g.createRadialGradient(cx-4,capY+22,0,cx,capY+25,20);
+        bG.addColorStop(0,'#e2e8f0'); bG.addColorStop(1,'#94a3b8');
+        g.beginPath(); g.arc(cx,capY+25,20,0,Math.PI*2); g.fillStyle=bG; g.fill();
+        // Crimp ring
+        g.strokeStyle=dc(cfg.cap,20); g.lineWidth=5;
+        g.beginPath(); g.moveTo(cx-vR-5,stY-2); g.lineTo(cx+vR+5,stY-2); g.stroke();
+        // Left highlight
+        g.strokeStyle='rgba(255,255,255,.38)'; g.lineWidth=2;
+        g.beginPath(); g.moveTo(cx-vR+5,vT+38); g.lineTo(cx-vR+5,vB-vR-12); g.stroke();
+      }
+
+      /* ── PEN ── */
+      function pen(g, cfg) {
+        bg(g,cfg.bg,cfg.glow);
+        const cx=SZ/2+28, pH=372, pW=50;
+        const pX=cx-pW/2, pY=SZ/2-pH/2+10, pB=pY+pH;
+        dShadow(g,cx,pB+12,pW*.65,11);
+
+        // Blue transparent cap
+        const cH=88;
+        const cG=g.createLinearGradient(pX,0,pX+pW,0);
+        cG.addColorStop(0,'rgba(100,170,220,.55)'); cG.addColorStop(.2,'rgba(160,210,245,.72)');
+        cG.addColorStop(.5,'rgba(190,228,255,.68)'); cG.addColorStop(.8,'rgba(155,205,242,.72)'); cG.addColorStop(1,'rgba(90,160,215,.55)');
+        g.save(); g.shadowBlur=20; g.shadowColor='rgba(0,0,0,.3)';
+        g.beginPath(); g.roundRect(pX,pY,pW,cH,[pW/2,pW/2,0,0]); g.fillStyle=cG; g.fill(); g.restore();
+
+        // White body
+        const bH=pH-cH-90;
+        const bG=g.createLinearGradient(pX,0,pX+pW,0);
+        bG.addColorStop(0,'rgba(195,218,236,.95)'); bG.addColorStop(.1,'rgba(240,248,255,1)');
+        bG.addColorStop(.5,'rgba(255,255,255,1)'); bG.addColorStop(.9,'rgba(240,248,255,1)'); bG.addColorStop(1,'rgba(195,218,236,.95)');
+        g.save(); g.shadowBlur=22; g.shadowColor='rgba(0,0,0,.32)';
+        g.beginPath(); g.rect(pX,pY+cH,pW,bH); g.fillStyle=bG; g.fill(); g.restore();
+
+        // Product name (rotated)
+        g.save(); g.translate(cx+pW/2-13,pY+cH+22); g.rotate(Math.PI/2);
+        g.fillStyle='#1e293b'; g.font=`bold ${cfg.name.length>9?11:cfg.name.length>6?13:15}px Arial`;
+        g.textAlign='left'; g.fillText(cfg.name,0,0); g.restore();
+
+        // Connector
+        g.fillStyle='#94a3b8'; g.fillRect(pX+2,pY+cH-3,pW-4,6);
+
+        // Measurement window
+        const wY=pY+cH+108, wW=pW*.65, wH=42;
+        g.fillStyle='rgba(15,23,42,.88)'; g.beginPath(); g.roundRect(cx-wW/2,wY,wW,wH,4); g.fill();
+        g.strokeStyle='rgba(255,255,255,.1)'; g.lineWidth=1;
+        g.beginPath(); g.roundRect(cx-wW/2,wY,wW,wH,4); g.stroke();
+        g.fillStyle='#94a3b8'; g.font='bold 19px Arial'; g.textAlign='center'; g.fillText(cfg.num||'01',cx,wY+wH/2+7);
+
+        // Connector above accent
+        const aY=pB-90-28;
+        g.fillStyle='#64748b'; g.fillRect(pX+2,aY-5,pW-4,6);
+
+        // Accent section
+        const aG=g.createLinearGradient(pX,0,pX+pW,0);
+        aG.addColorStop(0,dc(cfg.accent,22)); aG.addColorStop(.2,cfg.accent);
+        aG.addColorStop(.8,cfg.accent); aG.addColorStop(1,dc(cfg.accent,22));
+        g.fillStyle=aG; g.fillRect(pX,aY,pW,90);
+        g.fillStyle='rgba(255,255,255,.88)'; g.font='bold 10px Arial';
+        const doseLabel = cfg.dose.length>16 ? cfg.dose.substring(0,16)+'…' : cfg.dose;
+        g.fillText(doseLabel,cx,aY+46);
+        g.fillStyle='rgba(255,255,255,.5)'; g.font='8px Arial'; g.fillText('BIO HEALTH HACKERS',cx,aY+62);
+
+        // Pink tip
+        g.save(); g.shadowBlur=12; g.shadowColor='rgba(232,121,249,.5)';
+        const tG=g.createLinearGradient(pX,0,pX+pW,0);
+        tG.addColorStop(0,'#a21caf'); tG.addColorStop(.5,'#e879f9'); tG.addColorStop(1,'#a21caf');
+        g.beginPath(); g.roundRect(pX,pB-28,pW,28,[0,0,pW/2,pW/2]); g.fillStyle=tG; g.fill(); g.restore();
+
+        // Left edge highlight
+        g.strokeStyle='rgba(255,255,255,.42)'; g.lineWidth=2;
+        g.beginPath(); g.moveTo(pX+4,pY+cH); g.lineTo(pX+4,aY-5); g.stroke();
+      }
+
+      /* ── NASAL SPRAY — clean layout ── */
+      function spray(g, cfg) {
+        bg(g, cfg.bg, cfg.glow);
+        const cx=SZ/2, bW=112, bH=296;
+        const bX=cx-bW/2, bY=SZ/2-bH/2+6, bBot=bY+bH;
+        dShadow(g, cx, bBot+18, bW*.5, 13);
+
+        // Box body — cream
+        g.save(); g.shadowBlur=22; g.shadowColor='rgba(0,0,0,.4)';
+        const boG=g.createLinearGradient(bX,0,bX+bW,0);
+        boG.addColorStop(0,'#ddd4c0'); boG.addColorStop(.12,'#f0e8d8');
+        boG.addColorStop(.5,'#f8f2e8'); boG.addColorStop(.88,'#f0e8d8'); boG.addColorStop(1,'#d8ceb8');
+        g.beginPath(); g.roundRect(bX,bY,bW,bH,8); g.fillStyle=boG; g.fill(); g.restore();
+
+        // Gold left stripe
+        const sG=g.createLinearGradient(0,bY,0,bY+bH);
+        sG.addColorStop(0,'#fcd34d'); sG.addColorStop(.5,'#f59e0b'); sG.addColorStop(1,'#b45309');
+        g.beginPath(); g.roundRect(bX,bY,14,bH,[8,0,0,8]); g.fillStyle=sG; g.fill();
+
+        // Nozzle
+        const nG=g.createLinearGradient(cx-9,0,cx+9,0);
+        nG.addColorStop(0,'#94a3b8'); nG.addColorStop(.5,'#cbd5e1'); nG.addColorStop(1,'#94a3b8');
+        g.beginPath(); g.roundRect(cx-9,bY-48,18,54,[9,9,0,0]); g.fillStyle=nG; g.fill();
+
+        const tx=cx+7; g.textAlign='center';
+
+        // ── Brand header band ──
+        g.fillStyle='rgba(217,119,6,0.12)';
+        g.fillRect(bX+14, bY, bW-14, 40);
+        g.fillStyle='#92400e'; g.font='bold 11px Arial';
+        g.fillText('BIO HEALTH HACKERS', tx, bY+25);
+
+        // ── Product name ──
+        g.fillStyle='#1e293b'; g.font='bold 18px Arial';
+        g.fillText(cfg.name, tx, bY+88);
+
+        // ── Purity — large, prominent ──
+        g.fillStyle=cfg.accent; g.font='bold 36px Arial';
+        g.fillText('98%+', tx, bY+138);
+
+        // ── Thin divider ──
+        g.strokeStyle='rgba(0,0,0,0.12)'; g.lineWidth=1;
+        g.beginPath(); g.moveTo(bX+24,bY+152); g.lineTo(bBot-24,bY+152); g.stroke();
+
+        // ── Dose ──
+        g.fillStyle='#475569'; g.font='bold 12px Arial';
+        g.fillText(cfg.dose + ' · 40 sprays', tx, bY+178);
+
+        // ── Footer bar ──
+        g.fillStyle='rgba(180,110,20,0.14)';
+        g.fillRect(bX+14, bBot-42, bW-14, 42);
+        g.fillStyle='#92400e'; g.font='bold 9px Arial';
+        g.fillText('EXTENDED LIFE NASAL SPRAY', tx, bBot-22);
+        g.fillStyle='rgba(146,64,14,0.55)'; g.font='8px Arial';
+        g.fillText('FOR RESEARCH ONLY', tx, bBot-8);
+
+        // Edge highlight
+        g.strokeStyle='rgba(255,255,255,.3)'; g.lineWidth=2;
+        g.beginPath(); g.moveTo(bX+18,bY+44); g.lineTo(bX+18,bBot-44); g.stroke();
+      }
+
+      /* ── BOX (NAD+) — clean, uncluttered ── */
+      function box(g, cfg) {
+        bg(g, cfg.bg, cfg.glow);
+        const cx=SZ/2-8, bW=192, bH=238, bD=48;
+        const bX=cx-bW/2-bD/2, bY=SZ/2-bH/2;
+        dShadow(g, cx, bY+bH+bD/2+14, bW*.46, 14);
+
+        // Left face
+        g.beginPath();
+        g.moveTo(bX+bD,bY); g.lineTo(bX,bY-bD/2);
+        g.lineTo(bX,bY-bD/2+bH); g.lineTo(bX+bD,bY+bH); g.closePath();
+        const lf=g.createLinearGradient(bX,0,bX+bD,0);
+        lf.addColorStop(0,dc(cfg.accent,38)); lf.addColorStop(1,dc(cfg.accent,20));
+        g.fillStyle=lf; g.fill();
+
+        // Top face
+        g.beginPath();
+        g.moveTo(bX+bD,bY); g.lineTo(bX,bY-bD/2);
+        g.lineTo(bX+bD+bW,bY-bD/2); g.lineTo(bX+bD+bW,bY); g.closePath();
+        const tf=g.createLinearGradient(0,bY-bD/2,0,bY);
+        tf.addColorStop(0,lc(cfg.accent,38)); tf.addColorStop(1,lc(cfg.accent,14));
+        g.fillStyle=tf; g.fill();
+
+        // Front face
+        g.save(); g.shadowBlur=22; g.shadowColor='rgba(0,0,0,.4)';
+        const ff=g.createLinearGradient(bX+bD,0,bX+bD+bW,0);
+        ff.addColorStop(0,dc(cfg.accent,10)); ff.addColorStop(.08,cfg.accent);
+        ff.addColorStop(.92,cfg.accent); ff.addColorStop(1,dc(cfg.accent,14));
+        g.beginPath(); g.roundRect(bX+bD,bY,bW,bH,[0,10,10,0]);
+        g.fillStyle=ff; g.fill(); g.restore();
+
+        const lx=bX+bD+bW/2; g.textAlign='center';
+
+        // ── Header band ──
+        g.fillStyle='rgba(255,255,255,0.15)';
+        g.fillRect(bX+bD, bY, bW, 44);
+        g.fillStyle='rgba(255,255,255,0.92)';
+        g.font='bold 13px Arial';
+        g.fillText('BIO HEALTH HACKERS', lx, bY+27);
+
+        // ── Big product name ──
+        g.fillStyle='#ffffff';
+        g.font='bold 72px Arial';
+        g.fillText(cfg.name, lx, bY+122);
+
+        // ── Subtitle ──
+        g.font='bold 20px Arial';
+        g.fillStyle='rgba(255,255,255,0.92)';
+        g.fillText(cfg.sub, lx, bY+152);
+
+        // ── Thin divider ──
+        g.strokeStyle='rgba(255,255,255,0.22)'; g.lineWidth=1;
+        g.beginPath(); g.moveTo(bX+bD+24,bY+168); g.lineTo(bX+bD+bW-24,bY+168); g.stroke();
+
+        // ── Single clean info line ──
+        g.fillStyle='rgba(255,255,255,0.72)';
+        g.font='13px Arial';
+        g.fillText(cfg.dose, lx, bY+190);
+
+        // ── Bottom footer ──
+        g.fillStyle='rgba(0,0,0,0.22)';
+        g.fillRect(bX+bD, bY+bH-40, bW, 40);
+        g.fillStyle='rgba(255,255,255,0.88)';
+        g.font='bold 10px Arial';
+        g.fillText('VEGAN  ·  FAST ABSORBING  ·  30 STRIPS', lx, bY+bH-16);
+
+        // ── Top edge highlight ──
+        g.strokeStyle='rgba(255,255,255,0.14)'; g.lineWidth=1;
+        g.beginPath(); g.moveTo(bX+bD,bY+1); g.lineTo(bX+bD+bW,bY+1); g.stroke();
+      }
+
+      const CFGS = {
+        selank:       {fn:vial,  bg:'#0f0800',glow:'245,158,11',cap:'#f59e0b',name:'SELANK',   dose:'5mg',   purity:'>99%'},
+        kpv:          {fn:vial,  bg:'#000c1e',glow:'59,130,246', cap:'#3b82f6',name:'KPV',      dose:'5mg',   purity:'>99%'},
+        snap8:        {fn:vial,  bg:'#0f0800',glow:'245,158,11',cap:'#f59e0b',name:'SNAP-8',   dose:'10mg',  purity:'>99%'},
+        melanotan:    {fn:spray, bg:'#110c00',glow:'217,119,6',  accent:'#d97706',shade:'#78350f',name:'MELANOTAN II',dose:'10mg'},
+        ipamorelin:   {fn:pen,   bg:'#000f18',glow:'6,182,212',  accent:'#06b6d4',shade:'#0e7490',name:'IPAMORELIN',  dose:'10mg',     num:'02'},
+        tb500bpc157:  {fn:pen,   bg:'#0f0800',glow:'245,158,11',accent:'#f59e0b',shade:'#92400e',name:'TB500+BPC157',dose:'5mg/5mg',   num:'01'},
+        vls:          {fn:pen,   bg:'#0f0200',glow:'249,115,22', accent:'#f97316',shade:'#c2410c',name:'VLS',          dose:'Retatrutide 20mg',num:'20'},
+        ghkcu:        {fn:pen,   bg:'#000f18',glow:'6,182,212',  accent:'#06b6d4',shade:'#0e7490',name:'GHK-CU',       dose:'50mg in 3ml',  num:'01'},
+        motsc:        {fn:pen,   bg:'#00100c',glow:'16,185,129', accent:'#10b981',shade:'#047857',name:'MOTS-C',        dose:'10mg',     num:'04'},
+        nadsmartstrip:{fn:box,   bg:'#001210',glow:'20,184,166', accent:'#14b8a6',shade:'#0f766e',name:'NAD+',          sub:'Smartstrip™',dose:'30 × 100mg'},
+        glutathione:  {fn:vial,  bg:'#1a0f2e',glow:'167,139,250',cap:'#7c3aed',name:'GLUTA',   dose:'Pen £75 · Vial £120',purity:'>99%'},
+        mt2:          {fn:vial,  bg:'#110900', glow:'245,158,11', cap:'#d97706',name:'MT2',     dose:'10mg / 20mg',        purity:'>99%'},
+        bacwater:     {fn:vial,  bg:'#080e18', glow:'148,163,184',cap:'#64748b',name:'BAC H₂O', dose:'2ml Sterile Vial',   purity:'Pharma grade'},
+      };
+
+      Object.entries(CFGS).forEach(([key, cfg]) => {
+        if (!PRODUCTS[key]) return;
+        const [c, ctx] = mk();
+        cfg.fn(ctx, cfg);
+        const url = c.toDataURL('image/jpeg', 0.92);
+        PRODUCTS[key]._img3d = url;
+        const card = document.querySelector(`[data-product="${key}"]`);
+        if (card) {
+          const img = card.querySelector('.card-img-wrap img');
+          if (img) { img.src = url; img.style.opacity='1'; img.classList.add('loaded'); }
+        }
+      });
+    })();
+
+    /* Init basket from localStorage */
+    renderCart(); updateBadge();
+
+    /* ── 3D VIAL COLLECTION VIEWER ── */
+    (function () {
+      const canvas = document.getElementById('mol3d');
+      if (!canvas || !window.THREE) return;
+
+      const W = canvas.clientWidth, H = canvas.clientHeight;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setSize(W, H);
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
+      renderer.shadowMap.enabled = true;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(44, W / H, 0.01, 100);
+      camera.position.set(0, 0.8, 15);
+      camera.lookAt(0, 0.3, 0);
+
+      /* ── Lighting ── */
+      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
+      keyLight.position.set(4, 8, 5);
+      keyLight.castShadow = true;
+      scene.add(keyLight);
+
+      const fillLight = new THREE.PointLight(0x06b6d4, 3, 22);
+      fillLight.position.set(-4, 3, 4);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.PointLight(0x8b5cf6, 2, 18);
+      rimLight.position.set(4, -2, -3);
+      scene.add(rimLight);
+
+      const topLight = new THREE.PointLight(0xffffff, 1.5, 12);
+      topLight.position.set(0, 8, 2);
+      scene.add(topLight);
+
+      /* ── Reusable label texture ── */
+      function makeLabel(name, subtitle, capHex) {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 310;
+        const g = c.getContext('2d');
+        g.fillStyle = '#f5f2ec'; g.fillRect(0, 0, 512, 310);
+        /* top cap band */
+        g.fillStyle = capHex; g.fillRect(0, 0, 512, 50);
+        g.fillStyle = '#fff'; g.font = 'bold 15px Arial'; g.textAlign = 'center';
+        g.fillText('BIO HEALTH HACKERS', 256, 22);
+        g.font = '11px Arial'; g.fillStyle = 'rgba(255,255,255,0.7)';
+        g.fillText('biohealthhackers.com', 256, 41);
+        /* accent underline */
+        const hex = parseInt(capHex.replace('#',''), 16);
+        const dr = Math.max(0,(hex>>16)-40), dg2 = Math.max(0,((hex>>8)&255)-40), db = Math.max(0,(hex&255)-40);
+        g.fillStyle = `rgb(${dr},${dg2},${db})`; g.fillRect(0, 50, 512, 4);
+        /* product name */
+        g.fillStyle = '#0f172a';
+        const fs = name.length > 7 ? (name.length > 10 ? 44 : 56) : 70;
+        g.font = `bold ${fs}px Arial`; g.fillText(name, 256, 130);
+        /* divider */
+        g.strokeStyle = '#e2e8f0'; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(40, 148); g.lineTo(472, 148); g.stroke();
+        /* subtitle */
+        g.fillStyle = '#475569'; g.font = 'bold 15px Arial';
+        g.fillText(subtitle, 256, 176);
+        /* purity pill */
+        g.fillStyle = capHex + '22';
+        g.beginPath(); g.roundRect(136, 190, 240, 26, 13); g.fill();
+        g.fillStyle = capHex; g.font = 'bold 11px Arial';
+        g.fillText('PURITY > 99%  ·  HPLC VERIFIED', 256, 208);
+        /* info */
+        g.fillStyle = '#94a3b8'; g.font = '10px Arial';
+        g.fillText('COA INCLUDED  ·  RESEARCH GRADE', 256, 242);
+        /* bottom band */
+        g.fillStyle = capHex; g.fillRect(0, 262, 512, 48);
+        g.fillStyle = '#fff'; g.font = 'bold 11px Arial';
+        g.fillText('FOR RESEARCH ONLY  ·  NOT FOR HUMAN CONSUMPTION', 256, 283);
+        g.font = '9px Arial'; g.fillStyle = 'rgba(255,255,255,0.65)';
+        g.fillText('biohealthhackers.com', 256, 300);
+        return new THREE.CanvasTexture(c);
+      }
+
+      /* ── Reusable vial builder ── */
+      function makeVial(capHex, labelName, labelSub) {
+        const group = new THREE.Group();
+        const bH = 4.4, bR = 0.9;
+
+        const glassMat = new THREE.MeshPhysicalMaterial({
+          color: 0xd4eeff, transparent: true, opacity: 0.14,
+          roughness: 0.03, metalness: 0, transmission: 0.92,
+          thickness: 0.25, side: THREE.DoubleSide, depthWrite: false,
+        });
+        group.add(new THREE.Mesh(new THREE.CylinderGeometry(bR, bR, bH, 56, 1, true), glassMat));
+        const bd = new THREE.Mesh(new THREE.CircleGeometry(bR, 56), glassMat);
+        bd.rotation.x = -Math.PI/2; bd.position.y = -bH/2; group.add(bd);
+
+        /* powder cake */
+        const cake = new THREE.Mesh(
+          new THREE.CylinderGeometry(bR-0.09, bR-0.09, 0.38, 40),
+          new THREE.MeshStandardMaterial({ color: 0xeef4fb, roughness: 0.92, metalness: 0 })
+        );
+        cake.position.y = -bH/2 + 0.2; group.add(cake);
+
+        /* label */
+        const lMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(bR+0.012, bR+0.012, bH*0.74, 56, 1, true, -Math.PI*0.58, Math.PI*1.16),
+          new THREE.MeshStandardMaterial({ map: makeLabel(labelName, labelSub, capHex), roughness: 0.55, metalness: 0, side: THREE.FrontSide })
+        );
+        lMesh.position.y = -bH*0.06; group.add(lMesh);
+
+        /* stopper */
+        const stopper = new THREE.Mesh(
+          new THREE.CylinderGeometry(bR-0.1, bR-0.1, 0.38, 40),
+          new THREE.MeshStandardMaterial({ color: 0x1e2d3d, roughness: 0.82, metalness: 0.15 })
+        );
+        stopper.position.y = bH/2 - 0.2; group.add(stopper);
+
+        /* cap colour */
+        const hexN = parseInt(capHex.replace('#',''), 16);
+        const dr = Math.max(0,(hexN>>16)-35), dg2 = Math.max(0,((hexN>>8)&255)-35), db = Math.max(0,(hexN&255)-35);
+        const capMat  = new THREE.MeshStandardMaterial({ color: hexN, metalness: 0.72, roughness: 0.22 });
+        const darkMat = new THREE.MeshStandardMaterial({ color: (dr<<16)|(dg2<<8)|db, metalness: 0.8, roughness: 0.18 });
+
+        const capBarrel = new THREE.Mesh(new THREE.CylinderGeometry(bR+0.05, bR+0.05, 0.62, 48), capMat);
+        capBarrel.position.y = bH/2 + 0.12; group.add(capBarrel);
+        const capTop = new THREE.Mesh(new THREE.CylinderGeometry(bR+0.05, bR+0.05, 0.07, 48), capMat);
+        capTop.position.y = bH/2 + 0.46; group.add(capTop);
+        const flipBtn = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.31, 0.31, 0.05, 32),
+          new THREE.MeshStandardMaterial({ color: 0xc0d4e8, metalness: 0.65, roughness: 0.35 })
+        );
+        flipBtn.position.y = bH/2 + 0.51; group.add(flipBtn);
+        const crimp = new THREE.Mesh(new THREE.TorusGeometry(bR+0.05, 0.038, 8, 48), darkMat);
+        crimp.rotation.x = Math.PI/2; crimp.position.y = bH/2 - 0.16; group.add(crimp);
+
+        /* shimmer */
+        const shimmer = new THREE.Mesh(
+          new THREE.CylinderGeometry(bR+0.001, bR+0.001, bH*0.92, 56, 1, true, 0.4, 0.35),
+          new THREE.MeshStandardMaterial({ color: 0x9dd9f5, transparent: true, opacity: 0.18, roughness: 0, metalness: 0 })
+        );
+        group.add(shimmer);
+
+        return group;
+      }
+
+      /* ── Build the 3 vials ── */
+      const collection = new THREE.Group();
+
+      /* Wolf Stack — gold cap */
+      const wolfVial = makeVial('#d97706', 'WOLF STACK', 'BPC-157 + TB-500');
+      wolfVial.position.set(-3.6, 0, -0.4);
+      wolfVial.rotation.z = 0.04; wolfVial.rotation.y = 0.25;
+      collection.add(wolfVial);
+
+      /* GHK-Cu — cyan cap (center, slightly larger) */
+      const ghkVial = makeVial('#0ea5e9', 'GHK-CU', 'Copper Peptide');
+      ghkVial.position.set(0, 0.3, 0.6);
+      ghkVial.rotation.z = 0.03;
+      collection.add(ghkVial);
+
+      /* NAD+ — teal cap */
+      const nadVial = makeVial('#14b8a6', 'NAD+', 'Smartstrip Vial');
+      nadVial.position.set(3.6, 0, -0.4);
+      nadVial.rotation.z = -0.04; nadVial.rotation.y = -0.25;
+      collection.add(nadVial);
+
+      collection.rotation.x = 0.04;
+      scene.add(collection);
+
+      /* ── Floor ── */
+      const floor = new THREE.Mesh(
+        new THREE.CircleGeometry(8, 64),
+        new THREE.MeshStandardMaterial({ color: 0x020208, metalness: 0.2, roughness: 0.9, transparent: true, opacity: 0.6 })
+      );
+      floor.rotation.x = -Math.PI/2; floor.position.y = -2.4; scene.add(floor);
+
+      /* ── Particles ── */
+      const pN = 180, pPos = new Float32Array(pN*3);
+      for (let i = 0; i < pN; i++) {
+        const r = 4 + Math.random()*5, a = Math.random()*Math.PI*2;
+        pPos[i*3] = Math.cos(a)*r; pPos[i*3+1] = (Math.random()-0.5)*8; pPos[i*3+2] = Math.sin(a)*r;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xc8a84c, size: 0.06, transparent: true, opacity: 0.4 }));
+      scene.add(particles);
+
+      /* ── Controls ── */
+      let drag = false, px = 0, tRy = 0, cRy = 0;
+      const down = x => { drag = true; px = x; };
+      const move = x => { if (!drag) return; tRy += (x-px)*0.011; px = x; };
+      const up   = () => { drag = false; };
+      canvas.addEventListener('mousedown',  e => down(e.clientX));
+      window.addEventListener('mousemove',  e => move(e.clientX));
+      window.addEventListener('mouseup',    up);
+      canvas.addEventListener('touchstart', e => { down(e.touches[0].clientX); e.preventDefault(); }, { passive: false });
+      window.addEventListener('touchmove',  e => move(e.touches[0].clientX));
+      window.addEventListener('touchend',   up);
+      canvas.addEventListener('wheel', e => {
+        camera.position.z = Math.max(7, Math.min(20, camera.position.z + e.deltaY*0.025));
+      }, { passive: true });
+
+      /* ── Render loop ── */
+      let t = 0;
+      (function render() {
+        requestAnimationFrame(render); t++;
+        if (!drag) tRy += 0.005;
+        cRy += (tRy - cRy) * 0.055;
+        collection.rotation.y = cRy;
+
+        /* Individual gentle floats at different phases */
+        wolfVial.position.y = Math.sin(t*0.016)*0.12;
+        ghkVial.position.y  = 0.3 + Math.sin(t*0.016 + 1.1)*0.12;
+        nadVial.position.y  = Math.sin(t*0.016 + 2.2)*0.12;
+
+        /* Orbit fill light */
+        fillLight.position.x = Math.sin(t*0.014)*6;
+        fillLight.position.z = Math.cos(t*0.014)*6;
+
+        particles.rotation.y = t*0.0005;
+        renderer.render(scene, camera);
+      })();
+
+      /* ── Resize ── */
+      window.addEventListener('resize', () => {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        renderer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix();
+      });
+    })();
+  </script>
+</body>
+</html>
